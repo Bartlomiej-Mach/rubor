@@ -5,11 +5,13 @@ import { $bagCount } from '~/stores/bag';
 import { $filmCircle, type Circle } from '~/stores/film';
 import { $isTryOnShown, $refillEdges } from '~/stores/refill';
 import { $isPageCovered } from '~/stores/swipe';
+import { $isWallUnderHeader, $wallTop } from '~/stores/wall';
 import styles from './SiteHeader.module.scss';
 
 export default function SiteHeader() {
   const isPageCovered = useStore($isPageCovered);
   const isTryOnShown = useStore($isTryOnShown);
+  const isWallUnderHeader = useStore($isWallUnderHeader);
   const bagCount = useStore($bagCount);
 
   const header = useRef<HTMLElement>(null);
@@ -30,9 +32,13 @@ export default function SiteHeader() {
       mark('data-on-refill', (_, top) => top > edges.top);
       mark('data-on-flood', (left, top) => isInside(edges.flood, left, top));
     });
+    const stopWall = $wallTop.subscribe((wallTop) =>
+      mark('data-on-wall', (_, top) => top > wallTop),
+    );
     return () => {
       stopFilm();
       stopRefill();
+      stopWall();
     };
   }, []);
 
@@ -42,6 +48,7 @@ export default function SiteHeader() {
       className={styles.header}
       data-on-page={isPageCovered}
       data-on-try-on={isTryOnShown}
+      data-above-wall={isWallUnderHeader}
     >
       <a className={`${styles.logo} text-logo`} href="/">
         {site.name}

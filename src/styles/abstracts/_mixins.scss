@@ -18,6 +18,12 @@
   }
 }
 
+@mixin tablet {
+  @media (max-width: 1199px) {
+    @content;
+  }
+}
+
 @mixin motion-reduced {
   @media (prefers-reduced-motion: reduce) {
     @content;

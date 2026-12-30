@@ -36,7 +36,7 @@
     transition: color var(--duration-fast);
   }
 
-  &[data-on-page='true'] [data-on-refill] {
+  &[data-on-page='true'] [data-on-refill]:not([data-on-wall]) {
     color: var(--shade-small-text);
     transition: color var(--duration-fast);
 
@@ -47,6 +47,10 @@
     &[data-on-flood] {
       color: var(--refill-small-text);
     }
+  }
+
+  &[data-above-wall='true'] {
+    background: var(--color-page);
   }
 
   a {

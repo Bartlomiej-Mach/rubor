@@ -1,5 +1,6 @@
 ---
 import Opening from '~/components/home/Opening/Opening';
+import ShadeWall from '~/components/home/ShadeWall/ShadeWall';
 import LipstickCanvas from '~/components/three/LipstickCanvas/LipstickCanvas';
 import { site } from '~/config/site';
 import BaseLayout from '~/layouts/BaseLayout.astro';
@@ -14,4 +15,5 @@ const shade = shades.find(({ id }) => id === $shadeId.get())!;
   <Opening client:load shades={shades}>
     <LipstickCanvas client:only="react" shades={shades} />
   </Opening>
+  <ShadeWall client:load shades={shades} />
 </BaseLayout>

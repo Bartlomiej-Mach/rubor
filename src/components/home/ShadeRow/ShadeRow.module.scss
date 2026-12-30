@@ -1,0 +1,159 @@
+@use 'abstracts' as *;
+
+.row {
+  position: relative;
+  height: var(--row-height);
+  overflow: clip;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+  }
+
+  &::before {
+    inset: 0 var(--page-margin) auto;
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  &::after {
+    inset: 0;
+    background: var(--shade-base);
+    scale: 1 0;
+  }
+
+  &[data-active='true'] {
+    height: calc(var(--row-height) + var(--row-growth));
+    color: var(--shade-small-text);
+
+    &::after {
+      scale: 1;
+    }
+  }
+
+  @include motion-ok {
+    transition:
+      height var(--row-duration) var(--ease-rise),
+      color var(--duration-fast);
+
+    &::after {
+      transition: scale var(--row-duration) var(--ease-rise);
+    }
+  }
+}
+
+.link {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: fluid(34, 82) 1fr fluid(64, 330) fluid(0, 530);
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--page-margin);
+  scroll-margin-top: rem(110);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline-offset: rem(-6);
+  }
+
+  @include phone {
+    grid-template-columns: rem(34) 1fr rem(56);
+  }
+}
+
+.name {
+  transform-origin: left;
+  white-space: nowrap;
+
+  [data-active='true'] & {
+    color: var(--shade-paper);
+    scale: 2;
+
+    @include tablet {
+      scale: 1.5;
+    }
+
+    @include phone {
+      scale: 1;
+    }
+  }
+
+  @include motion-ok {
+    transition:
+      scale var(--row-duration) var(--ease-rise),
+      color var(--duration-fast);
+  }
+}
+
+.preview {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 100%;
+
+  @include phone {
+    grid-area: 1 / 3;
+  }
+}
+
+.swatch {
+  height: auto;
+  mask: url('../../../assets/images/brush-start.svg') 0 0 / 100% 100%;
+
+  [data-active='true'] & {
+    opacity: 0;
+  }
+
+  @include motion-ok {
+    transition: opacity var(--duration-fast);
+  }
+}
+
+.bullet {
+  position: absolute;
+  top: 21%;
+  left: 71%;
+  width: fluid(46, 128);
+  height: auto;
+  translate: 0 110%;
+
+  [data-active='true'] & {
+    translate: 0;
+  }
+
+  @include phone {
+    left: 0;
+  }
+
+  @include motion-ok {
+    transition: translate var(--row-duration) var(--ease-rise);
+  }
+}
+
+.end {
+  position: relative;
+  text-align: right;
+
+  @include phone {
+    display: none;
+  }
+}
+
+.open {
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  white-space: nowrap;
+
+  [data-active='true'] & {
+    opacity: 1;
+  }
+}
+
+.price {
+  [data-active='true'] & {
+    opacity: 0;
+  }
+}

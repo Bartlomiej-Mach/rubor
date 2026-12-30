@@ -16,12 +16,12 @@ export function showShade(shade: Shade) {
 }
 
 export function showRefillShade(shade: Shade) {
-  const {
-    '--shade-base': base,
-    '--shade-paper': paper,
-    '--shade-small-text': smallText,
-  } = getShadeVariables(shade);
-  paintPage({ '--refill-base': base, '--refill-paper': paper, '--refill-small-text': smallText });
+  const variables = getShadeVariables(shade);
+  paintPage({
+    '--refill-base': variables['--shade-base'],
+    '--refill-paper': variables['--shade-paper'],
+    '--refill-small-text': variables['--shade-small-text'],
+  });
 }
 
 export function chooseShade(shade: Shade) {

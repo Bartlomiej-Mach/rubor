@@ -7,6 +7,7 @@
   "smallText": "paper",
   "wordWidths": [2.057, 2.128],
   "smear": "../../assets/images/smears/slow-brick.webp",
+  "bullet": "../../assets/images/bullets/slow-brick.webp",
   "swatches": {
     "matte": "../../assets/images/swatches/matte/slow-brick.webp",
     "satin": "../../assets/images/swatches/satin/slow-brick.webp",

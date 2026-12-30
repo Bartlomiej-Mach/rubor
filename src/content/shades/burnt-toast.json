@@ -7,6 +7,7 @@
   "smallText": "page-ink",
   "wordWidths": [2.322, 2.224],
   "smear": "../../assets/images/smears/burnt-toast.webp",
+  "bullet": "../../assets/images/bullets/burnt-toast.webp",
   "swatches": {
     "matte": "../../assets/images/swatches/matte/burnt-toast.webp",
     "satin": "../../assets/images/swatches/satin/burnt-toast.webp",

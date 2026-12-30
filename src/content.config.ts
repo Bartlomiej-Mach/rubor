@@ -19,6 +19,7 @@ const shades = defineCollection({
       smallText: z.enum(['paper', 'page-ink']),
       wordWidths: z.tuple([z.number().positive(), z.number().positive()]),
       smear: image(),
+      bullet: image(),
       swatches: finishImages(image),
       lips: finishImages(image),
     }),

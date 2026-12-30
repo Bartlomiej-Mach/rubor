@@ -7,6 +7,7 @@
   "smallText": "paper",
   "wordWidths": [2.741, 1.842],
   "smear": "../../assets/images/smears/double-shot.webp",
+  "bullet": "../../assets/images/bullets/double-shot.webp",
   "swatches": {
     "matte": "../../assets/images/swatches/matte/double-shot.webp",
     "satin": "../../assets/images/swatches/satin/double-shot.webp",
