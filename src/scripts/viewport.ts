@@ -1,4 +1,4 @@
-const MAX_TOOLBAR_RATIO = 1.3;
+const MAX_BROWSER_UI_RATIO = 1.6;
 
 function measure(height: string) {
   const probe = document.createElement('div');
@@ -9,12 +9,12 @@ function measure(height: string) {
   return pixels;
 }
 
-function getHeightWithoutToolbar(height: number) {
-  const { width, height: length } = window.screen;
+function getScreenHeight(visibleHeight: number) {
+  const { width, height } = window.screen;
   const isUpright = window.innerHeight > window.innerWidth;
-  const screenHeight = isUpright ? Math.max(width, length) : Math.min(width, length);
-  const isToolbar = screenHeight > height && screenHeight < height * MAX_TOOLBAR_RATIO;
-  return isToolbar ? screenHeight : height;
+  const screenHeight = isUpright ? Math.max(width, height) : Math.min(width, height);
+  const isSplitView = screenHeight > visibleHeight * MAX_BROWSER_UI_RATIO;
+  return isSplitView ? visibleHeight : Math.max(screenHeight, visibleHeight);
 }
 
 export function initViewport() {
@@ -29,10 +29,8 @@ export function initViewport() {
     const large = measure('100lvh');
     const root = document.documentElement.style;
     root.setProperty('--svh', `${small / 100}px`);
-    root.setProperty(
-      '--lvh',
-      `${(large > small ? large : getHeightWithoutToolbar(small)) / 100}px`,
-    );
+    root.setProperty('--lvh', `${large / 100}px`);
+    root.setProperty('--screen', `${getScreenHeight(large)}px`);
   };
 
   update();

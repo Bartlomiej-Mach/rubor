@@ -24,7 +24,8 @@
   @include motion-ok {
     position: sticky;
     top: 0;
-    height: lvh(100);
+    height: var(--screen);
+    margin-bottom: calc(#{lvh(100)} - var(--screen));
     overflow: clip;
   }
 }

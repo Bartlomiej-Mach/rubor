@@ -5,7 +5,7 @@
   --smear-center: #{svh(58.6)};
 
   position: relative;
-  height: lvh(100);
+  height: var(--screen);
   overflow: clip;
   background: var(--color-page);
 

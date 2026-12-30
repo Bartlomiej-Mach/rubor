@@ -36,7 +36,8 @@
 
   --svh: 1svh;
   --lvh: 1lvh;
-  --toolbar: calc(100 * (var(--lvh) - var(--svh)));
+  --screen: 100lvh;
+  --browser-ui: calc(var(--screen) - 100 * var(--svh));
   --px: min(100vw / 1920, 100 * var(--svh) / 1080);
 
   --ease-pour: cubic-bezier(0.65, 0, 0.35, 1);

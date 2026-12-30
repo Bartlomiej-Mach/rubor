@@ -49,7 +49,7 @@
     clip-path: circle(
       hypot(
           max(var(--pour-x), 100vw - var(--pour-x)),
-          max(var(--pour-y), #{lvh(100)} - var(--pour-y))
+          max(var(--pour-y), var(--screen) - var(--pour-y))
         )
         at var(--pour-x) var(--pour-y)
     );

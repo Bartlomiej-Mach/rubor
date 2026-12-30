@@ -2,7 +2,7 @@
 
 .film {
   position: relative;
-  height: lvh(100);
+  height: var(--screen);
   overflow: clip;
   background: var(--color-ink);
 

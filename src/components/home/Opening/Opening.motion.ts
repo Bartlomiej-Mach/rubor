@@ -61,7 +61,8 @@ export function playOpening(track: HTMLElement, stage: HTMLElement) {
         trigger: track,
         scrub: 0.7,
         start: 'top top',
-        end: () => `+=${track.offsetHeight - stage.offsetHeight}`,
+        endTrigger: '#try-on',
+        end: 'top top',
         onRefresh: () => {
           swipe.publish();
           film.publish();

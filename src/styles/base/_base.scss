@@ -7,6 +7,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+main {
+  overflow: clip;
+}
+
 :focus-visible {
   outline: #{rem(2)} solid currentcolor;
   outline-offset: #{rem(4)};
