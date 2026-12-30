@@ -11,5 +11,10 @@
     "matte": "../../assets/images/swatches/matte/late-plum.webp",
     "satin": "../../assets/images/swatches/satin/late-plum.webp",
     "gloss": "../../assets/images/swatches/gloss/late-plum.webp"
+  },
+  "lips": {
+    "matte": "../../assets/images/lips/color/matte/late-plum.webp",
+    "satin": "../../assets/images/lips/color/satin/late-plum.webp",
+    "gloss": "../../assets/images/lips/color/gloss/late-plum.webp"
   }
 }

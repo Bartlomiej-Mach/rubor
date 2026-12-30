@@ -1,6 +1,7 @@
 import { useStore } from '@nanostores/react';
 import { useState } from 'react';
 import FinishPicker from '~/components/home/FinishPicker/FinishPicker';
+import LipsPhoto from '~/components/home/LipsPhoto/LipsPhoto';
 import Button from '~/components/ui/Button/Button';
 import ShadePicker from '~/components/ui/ShadePicker/ShadePicker';
 import { finishes, type Finish } from '~/config/finishes';
@@ -25,7 +26,7 @@ export default function TryOn({ shades }: Props) {
 
   return (
     <section className={styles.tryOn} data-shown={isShown} aria-labelledby="try-on-title">
-      <div className={styles.lips} />
+      <LipsPhoto image={shade.lips[finish]} label={`Lips in ${shade.name}, ${finish}`} />
       <div className={styles.panel}>
         <h2 id="try-on-title" className={styles.title}>
           Try it on

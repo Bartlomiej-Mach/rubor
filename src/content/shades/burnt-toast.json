@@ -11,5 +11,10 @@
     "matte": "../../assets/images/swatches/matte/burnt-toast.webp",
     "satin": "../../assets/images/swatches/satin/burnt-toast.webp",
     "gloss": "../../assets/images/swatches/gloss/burnt-toast.webp"
+  },
+  "lips": {
+    "matte": "../../assets/images/lips/color/matte/burnt-toast.webp",
+    "satin": "../../assets/images/lips/color/satin/burnt-toast.webp",
+    "gloss": "../../assets/images/lips/color/gloss/burnt-toast.webp"
   }
 }

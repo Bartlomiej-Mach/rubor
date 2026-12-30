@@ -11,5 +11,10 @@
     "matte": "../../assets/images/swatches/matte/double-shot.webp",
     "satin": "../../assets/images/swatches/satin/double-shot.webp",
     "gloss": "../../assets/images/swatches/gloss/double-shot.webp"
+  },
+  "lips": {
+    "matte": "../../assets/images/lips/color/matte/double-shot.webp",
+    "satin": "../../assets/images/lips/color/satin/double-shot.webp",
+    "gloss": "../../assets/images/lips/color/gloss/double-shot.webp"
   }
 }

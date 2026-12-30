@@ -1,7 +1,16 @@
 import type { CollectionEntry } from 'astro:content';
 import type { CSSProperties } from 'react';
+import type { Finish } from '~/config/finishes';
 
-export type Shade = CollectionEntry<'shades'>['data'] & { id: string };
+export interface LipsImage {
+  src: string;
+  srcSet: string;
+}
+
+export type Shade = Omit<CollectionEntry<'shades'>['data'], 'lips'> & {
+  id: string;
+  lips: Record<Finish, LipsImage>;
+};
 
 export const getShadeVariables = ({ base, paper, ink, smallText }: Shade) =>
   ({

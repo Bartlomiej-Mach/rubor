@@ -11,5 +11,10 @@
     "matte": "../../assets/images/swatches/matte/loud-cherry.webp",
     "satin": "../../assets/images/swatches/satin/loud-cherry.webp",
     "gloss": "../../assets/images/swatches/gloss/loud-cherry.webp"
+  },
+  "lips": {
+    "matte": "../../assets/images/lips/color/matte/loud-cherry.webp",
+    "satin": "../../assets/images/lips/color/satin/loud-cherry.webp",
+    "gloss": "../../assets/images/lips/color/gloss/loud-cherry.webp"
   }
 }

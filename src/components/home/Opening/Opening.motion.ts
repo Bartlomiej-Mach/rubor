@@ -17,7 +17,6 @@ function createSwipe(stage: HTMLElement, caption: gsap.core.Timeline) {
   const timeline = gsap
     .timeline({ defaults: { ease: 'none' }, onUpdate: publish })
     .to(pose, { exit: 1, duration: 0.2 }, 0)
-    .to(stage.querySelector('[data-controls]'), { autoAlpha: 0, duration: 0.08 }, 0)
     .to(pose, { travel: 1, duration: 0.27, ease: 'power2.inOut' }, 0.03)
     .to(pose, { paint: 1.08, duration: 0.55 }, 0.3)
     .to(pose, { leave: 1, duration: 0.02 }, 0.85);

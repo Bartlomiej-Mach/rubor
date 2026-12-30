@@ -24,18 +24,6 @@
   }
 }
 
-.lips {
-  background: var(--shade-base);
-
-  @include phone {
-    margin-bottom: rem(-24);
-  }
-
-  @include motion-ok {
-    transition: background-color var(--duration-pour) var(--ease-pour);
-  }
-}
-
 .panel {
   display: flex;
   flex-direction: column;
@@ -44,6 +32,7 @@
 
   @include phone {
     z-index: 1;
+    margin-top: rem(-24);
     padding: rem(20) var(--page-margin) max(#{rem(56)}, #{rem(16)} + var(--browser-ui));
     border-radius: rem(24) rem(24) 0 0;
     background: var(--color-page);

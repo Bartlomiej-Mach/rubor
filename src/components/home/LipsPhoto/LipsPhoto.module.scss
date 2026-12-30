@@ -1,0 +1,51 @@
+@use 'abstracts' as *;
+
+.frame {
+  --photo-height: 135%;
+  --shade-height: 24%;
+
+  position: relative;
+  overflow: clip;
+  background: var(--color-ink);
+
+  @include phone {
+    --photo-height: 195%;
+    --shade-height: 62%;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--shade-height);
+    background: linear-gradient(color-mix(in srgb, var(--color-ink) 78%, transparent), transparent);
+  }
+}
+
+.photo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: var(--photo-height);
+  translate: -68.5% 0;
+
+  & + & {
+    opacity: 0;
+
+    &[data-loaded] {
+      animation: appear 1ms forwards;
+
+      @include motion-ok {
+        animation-duration: 450ms;
+      }
+    }
+  }
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}

@@ -14,7 +14,17 @@
   align-items: flex-end;
   justify-content: space-between;
   color: var(--shade-small-text);
-  transition: color var(--duration-fast);
+  transition:
+    color var(--duration-fast),
+    opacity var(--duration-fast),
+    translate var(--duration-fast),
+    visibility var(--duration-fast);
+
+  &[data-shown='false'] {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 rem(16);
+  }
 
   @include phone {
     flex-direction: column;

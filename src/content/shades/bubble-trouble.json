@@ -11,5 +11,10 @@
     "matte": "../../assets/images/swatches/matte/bubble-trouble.webp",
     "satin": "../../assets/images/swatches/satin/bubble-trouble.webp",
     "gloss": "../../assets/images/swatches/gloss/bubble-trouble.webp"
+  },
+  "lips": {
+    "matte": "../../assets/images/lips/color/matte/bubble-trouble.webp",
+    "satin": "../../assets/images/lips/color/satin/bubble-trouble.webp",
+    "gloss": "../../assets/images/lips/color/gloss/bubble-trouble.webp"
   }
 }

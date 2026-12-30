@@ -11,5 +11,10 @@
     "matte": "../../assets/images/swatches/matte/slow-brick.webp",
     "satin": "../../assets/images/swatches/satin/slow-brick.webp",
     "gloss": "../../assets/images/swatches/gloss/slow-brick.webp"
+  },
+  "lips": {
+    "matte": "../../assets/images/lips/color/matte/slow-brick.webp",
+    "satin": "../../assets/images/lips/color/satin/slow-brick.webp",
+    "gloss": "../../assets/images/lips/color/gloss/slow-brick.webp"
   }
 }

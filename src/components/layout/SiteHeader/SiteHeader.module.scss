@@ -22,12 +22,12 @@
   }
 
   &[data-on-try-on='true'] .logo {
-    color: var(--shade-paper);
+    color: var(--color-page);
   }
 
   &[data-on-try-on='true'] {
     @include phone {
-      color: var(--shade-small-text);
+      color: var(--color-page);
     }
   }
 

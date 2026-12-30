@@ -11,5 +11,10 @@
     "matte": "../../assets/images/swatches/matte/rude-coral.webp",
     "satin": "../../assets/images/swatches/satin/rude-coral.webp",
     "gloss": "../../assets/images/swatches/gloss/rude-coral.webp"
+  },
+  "lips": {
+    "matte": "../../assets/images/lips/color/matte/rude-coral.webp",
+    "satin": "../../assets/images/lips/color/satin/rude-coral.webp",
+    "gloss": "../../assets/images/lips/color/gloss/rude-coral.webp"
   }
 }

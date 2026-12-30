@@ -59,7 +59,7 @@ export default function Start({ shades }: Props) {
       </div>
       <div
         className={styles.controls}
-        data-controls
+        data-shown={isAtStart}
         onPointerEnter={() => setIsHovered(true)}
         onPointerLeave={() => setIsHovered(false)}
         onFocus={() => setIsFocused(true)}

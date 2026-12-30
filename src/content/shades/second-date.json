@@ -11,5 +11,10 @@
     "matte": "../../assets/images/swatches/matte/second-date.webp",
     "satin": "../../assets/images/swatches/satin/second-date.webp",
     "gloss": "../../assets/images/swatches/gloss/second-date.webp"
+  },
+  "lips": {
+    "matte": "../../assets/images/lips/color/matte/second-date.webp",
+    "satin": "../../assets/images/lips/color/satin/second-date.webp",
+    "gloss": "../../assets/images/lips/color/gloss/second-date.webp"
   }
 }
