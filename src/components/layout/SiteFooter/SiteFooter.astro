@@ -1,0 +1,43 @@
+---
+import Facebook from '~/assets/icons/facebook.svg';
+import Instagram from '~/assets/icons/instagram.svg';
+import Tiktok from '~/assets/icons/tiktok.svg';
+import { author, site, sourceUrl } from '~/config/site';
+import styles from './SiteFooter.module.scss';
+
+const socials = [
+  { name: 'Instagram', href: 'https://www.instagram.com/', Icon: Instagram },
+  { name: 'TikTok', href: 'https://www.tiktok.com/', Icon: Tiktok },
+  { name: 'Facebook', href: 'https://www.facebook.com/', Icon: Facebook },
+];
+---
+
+<footer class={styles.footer}>
+  <p class={styles.wordmark} data-wordmark aria-hidden="true">
+    {site.name}
+  </p>
+  <div class:list={[styles.details, 'text-body-s']}>
+    <p class={styles.about}>
+      A concept project. The brand, the prices and the lipstick are made up.
+    </p>
+    <p class={styles.author}>Designed and built by {author}</p>
+    <ul class={styles.socials} role="list">
+      {socials.map(({ name, href, Icon }) => (
+        <li>
+          <a href={href} aria-label={name}>
+            <Icon aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class:list={[styles.links, 'text-label']}>
+      <a href={sourceUrl}>GitHub</a>
+      <a href="#top">Back to top</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  import { revealFooter } from './SiteFooter.motion';
+  revealFooter(document.querySelector('[data-wordmark]')!);
+</script>

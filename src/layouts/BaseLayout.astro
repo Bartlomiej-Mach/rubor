@@ -2,6 +2,7 @@
 import '~/styles/main.scss';
 import { Font } from 'astro:assets';
 import Seo from '~/components/layout/Seo/Seo.astro';
+import SiteFooter from '~/components/layout/SiteFooter/SiteFooter.astro';
 import SiteHeader from '~/components/layout/SiteHeader/SiteHeader';
 import { getShadeVariables, type Shade } from '~/utils/shade';
 
@@ -21,7 +22,7 @@ const { title, description, shade } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content={shade.base} />
     <Font cssVariable="--font-anton" preload />
-    <Font cssVariable="--font-instrument-sans" preload />
+    <Font cssVariable="--font-instrument-sans" preload={[{ subset: 'latin' }]} />
     <Seo title={title} description={description} />
   </head>
   <body>
@@ -32,6 +33,7 @@ const { title, description, shade } = Astro.props;
     <main id="main" tabindex="-1">
       <slot />
     </main>
+    <SiteFooter />
     <script>
       import { initViewport } from '~/scripts/viewport';
       initViewport();

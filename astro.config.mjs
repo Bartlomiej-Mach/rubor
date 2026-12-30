@@ -18,7 +18,7 @@ export default defineConfig({
       cssVariable: '--font-instrument-sans',
       weights: ['400 700'],
       styles: ['normal'],
-      subsets: ['latin'],
+      subsets: ['latin', 'latin-ext'],
     },
   ],
   vite: {
