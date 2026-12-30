@@ -6,22 +6,48 @@
   overflow: clip;
 }
 
-.lipstick {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
 .controls {
   position: absolute;
+  z-index: 1;
   inset: auto var(--page-margin) var(--page-margin);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   color: var(--shade-small-text);
   transition: color var(--duration-fast);
+
+  @include phone {
+    flex-direction: column;
+    align-items: stretch;
+    gap: rem(12);
+  }
+}
+
+.shade {
+  @include phone {
+    display: contents;
+  }
+}
+
+.number {
+  @include phone {
+    order: 1;
+    margin-top: rem(13);
+  }
+}
+
+.summary {
+  display: none;
+
+  @include phone {
+    display: inline;
+  }
 }
 
 .details {
   margin-bottom: rem(39);
+
+  @include phone {
+    display: none;
+  }
 }

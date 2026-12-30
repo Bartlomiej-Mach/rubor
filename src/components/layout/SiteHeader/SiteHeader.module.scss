@@ -11,6 +11,16 @@
   color: var(--shade-small-text);
   transition: color var(--duration-fast) 600ms;
 
+  @include motion-ok {
+    position: fixed;
+  }
+
+  &[data-on-page='true'],
+  &[data-on-page='true'] .logo {
+    color: var(--color-ink);
+    transition-delay: 0s;
+  }
+
   a {
     text-decoration: none;
   }
@@ -18,6 +28,12 @@
 
 .logo {
   color: var(--shade-paper);
+}
+
+.shades {
+  @include phone {
+    display: none;
+  }
 }
 
 .nav {

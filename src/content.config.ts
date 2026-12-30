@@ -14,7 +14,7 @@ const shades = defineCollection({
       paper: hexColor,
       ink: hexColor,
       smallText: z.enum(['paper', 'page-ink']),
-      widestWord: z.number().positive(),
+      wordWidths: z.tuple([z.number().positive(), z.number().positive()]),
       smear: image(),
     }),
 });

@@ -20,7 +20,7 @@ const getPourVariables = ({ x, y }: Point) => {
 export default function ShadeLayer({ shade, origin, onSettle }: Props) {
   const variables = {
     ...getShadeVariables(shade),
-    '--widest-word': shade.widestWord,
+    '--widest-word': Math.max(...shade.wordWidths),
     ...(origin && getPourVariables(origin)),
   } as CSSProperties;
 
@@ -35,8 +35,12 @@ export default function ShadeLayer({ shade, origin, onSettle }: Props) {
       data-pouring={origin !== null}
       onAnimationEnd={handleAnimationEnd}
     >
-      {shade.name.split(' ').map((word) => (
-        <span key={word} className={styles.word}>
+      {shade.name.split(' ').map((word, position) => (
+        <span
+          key={word}
+          className={styles.word}
+          style={{ '--word-width': shade.wordWidths[position] } as CSSProperties}
+        >
           {[...word].map((letter, index) => (
             <span
               key={index}

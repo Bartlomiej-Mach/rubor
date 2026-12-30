@@ -1,5 +1,5 @@
 import { useStore } from '@nanostores/react';
-import { useRef, useState, type ReactNode } from 'react';
+import { useRef, useState } from 'react';
 import ShadeLayer from '~/components/home/ShadeLayer/ShadeLayer';
 import Button from '~/components/ui/Button/Button';
 import ShadePicker from '~/components/ui/ShadePicker/ShadePicker';
@@ -8,13 +8,13 @@ import { useAutoplay } from '~/hooks/useAutoplay';
 import { useShadeLayers } from '~/hooks/useShadeLayers';
 import { addToBag } from '~/stores/bag';
 import { $shadeId } from '~/stores/shade';
+import { $isAtStart } from '~/stores/swipe';
 import { formatPrice } from '~/utils/format';
 import { formatShadeNumber, getShadeVariables, type Shade } from '~/utils/shade';
 import styles from './Start.module.scss';
 
 interface Props {
   shades: Shade[];
-  children: ReactNode;
 }
 
 const paintPage = (shade: Shade) =>
@@ -22,8 +22,9 @@ const paintPage = (shade: Shade) =>
     document.documentElement.style.setProperty(name, value),
   );
 
-export default function Start({ shades, children }: Props) {
+export default function Start({ shades }: Props) {
   const shadeId = useStore($shadeId);
+  const isAtStart = useStore($isAtStart);
   const shade = shades.find(({ id }) => id === shadeId)!;
   const { layers, pour, settle } = useShadeLayers(shade);
   const section = useRef<HTMLElement>(null);
@@ -34,7 +35,7 @@ export default function Start({ shades, children }: Props) {
   const selectShade = (next: Shade, dot: DOMRect) => {
     $shadeId.set(next.id);
     paintPage(next);
-    pour(next, { x: dot.left + dot.width / 2, y: dot.top + dot.height / 2 + window.scrollY });
+    pour(next, { x: dot.left + dot.width / 2, y: dot.top + dot.height / 2 });
   };
 
   const chooseShade = (next: Shade, dot: DOMRect) => {
@@ -51,7 +52,7 @@ export default function Start({ shades, children }: Props) {
   useAutoplay({
     view: section,
     step: shadeId,
-    isPaused: hasChosen || isHovered || isFocused,
+    isPaused: !isAtStart || hasChosen || isHovered || isFocused,
     onNext: showNextShade,
   });
 
@@ -63,18 +64,19 @@ export default function Start({ shades, children }: Props) {
           <ShadeLayer key={key} {...layer} onSettle={() => settle(key)} />
         ))}
       </div>
-      <div className={styles.lipstick} aria-hidden="true">
-        {children}
-      </div>
       <div
         className={styles.controls}
+        data-controls
         onPointerEnter={() => setIsHovered(true)}
         onPointerLeave={() => setIsHovered(false)}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
       >
-        <div>
-          <p className="text-label">{formatShadeNumber(shade.order)}</p>
+        <div className={styles.shade}>
+          <p className={`${styles.number} text-label`}>
+            {formatShadeNumber(shade.order)}
+            <span className={styles.summary}>, satin, 3.5 g</span>
+          </p>
           <p className={`${styles.details} text-body-s`}>
             Satin lipstick, 3.5 g<br />
             One coat, all evening.

@@ -6,18 +6,17 @@ import modelUrl from '~/assets/models/rubor-lipstick.glb?url';
 import { $shadeId } from '~/stores/shade';
 import { $smearBox, $swipePose } from '~/stores/swipe';
 import type { Shade } from '~/utils/shade';
-import { changeShade, enter, levitate, place, TIP } from './Lipstick.motion';
+import { changeShade, enter, levitate, place, CONTACT_Y } from './Lipstick.motion';
 
 interface Props {
   shades: Shade[];
-  showTip: boolean;
 }
 
-export default function Lipstick({ shades, showTip }: Props) {
+export default function Lipstick({ shades }: Props) {
   const { scene, materials } = useGLTF(modelUrl);
   const invalidate = useThree((state) => state.invalidate);
   const advance = useThree((state) => state.advance);
-  const tip = useRef<Group>(null);
+  const contact = useRef<Group>(null);
   const float = useRef<Group>(null);
   const drift = useRef({ x: 0, y: 0, tiltX: 0, tiltZ: 0 });
 
@@ -46,7 +45,7 @@ export default function Lipstick({ shades, showTip }: Props) {
 
   useFrame(({ camera, size }) =>
     place(
-      { tip: tip.current!, float: float.current!, drift: drift.current },
+      { contact: contact.current!, float: float.current!, drift: drift.current },
       $swipePose.get(),
       $smearBox.get(),
       size,
@@ -55,18 +54,12 @@ export default function Lipstick({ shades, showTip }: Props) {
   );
 
   return (
-    <group ref={tip}>
-      <group position={[-TIP.x, -TIP.y, -TIP.z]}>
+    <group ref={contact}>
+      <group position={[0, -CONTACT_Y, 0]}>
         <group ref={float}>
           <primitive object={scene} />
         </group>
       </group>
-      {showTip && (
-        <mesh renderOrder={1}>
-          <sphereGeometry args={[0.07]} />
-          <meshBasicMaterial color="#00e5ff" toneMapped={false} depthTest={false} transparent />
-        </mesh>
-      )}
     </group>
   );
 }

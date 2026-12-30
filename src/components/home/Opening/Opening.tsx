@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import Start from '~/components/home/Start/Start';
 import Swipe from '~/components/home/Swipe/Swipe';
 import type { Shade } from '~/utils/shade';
 import styles from './Opening.module.scss';
@@ -18,8 +19,9 @@ export default function Opening({ shades, children }: Props) {
   return (
     <div ref={track} className={styles.track}>
       <div ref={stage} className={styles.stage}>
+        <Start shades={shades} />
         <Swipe shades={shades} />
-        <div className={styles.lipstick} aria-hidden="true">
+        <div className={styles.lipstick} inert>
           {children}
         </div>
       </div>

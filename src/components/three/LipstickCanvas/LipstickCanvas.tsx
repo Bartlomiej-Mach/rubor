@@ -7,10 +7,9 @@ import type { Shade } from '~/utils/shade';
 
 interface Props {
   shades: Shade[];
-  showTip?: boolean;
 }
 
-export default function LipstickCanvas({ shades, showTip = false }: Props) {
+export default function LipstickCanvas({ shades }: Props) {
   return (
     <Canvas
       frameloop="demand"
@@ -20,7 +19,7 @@ export default function LipstickCanvas({ shades, showTip = false }: Props) {
     >
       <StudioLights />
       <Suspense>
-        <Lipstick shades={shades} showTip={showTip} />
+        <Lipstick shades={shades} />
       </Suspense>
     </Canvas>
   );

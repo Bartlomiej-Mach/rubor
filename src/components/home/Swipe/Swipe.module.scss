@@ -1,32 +1,55 @@
 @use 'abstracts' as *;
 
 .swipe {
+  --smear-width: min(97.4vw, 205svh);
+  --smear-center: 58.6svh;
+
   position: relative;
   height: 100svh;
   overflow: clip;
-
-  @include motion-ok {
-    position: absolute;
-    inset: 0;
-  }
-}
-
-.smear {
-  --smear-width: 97.4vw;
-
-  position: absolute;
-  top: calc(58.6svh - var(--smear-width) * 0.36 * 0.51);
-  left: 0;
-  width: var(--smear-width);
-  max-width: none;
-  height: auto;
+  background: var(--color-page);
 
   @include phone {
     --smear-width: 100vw;
   }
 
   @include motion-ok {
-    mask: url('../../../assets/images/brush-edge.svg') calc(100% - var(--paint, 0%)) 0 / 200% 100%
-      no-repeat;
+    position: absolute;
+    inset: 0;
+    translate: 0 calc((1 - var(--exit, 0)) * 100%);
   }
+}
+
+.smear {
+  position: absolute;
+  top: calc(var(--smear-center) - var(--smear-width) * 0.36 * 0.51);
+  left: 0;
+  width: var(--smear-width);
+  max-width: none;
+  height: auto;
+
+  @include motion-ok {
+    mask: url('../../../assets/images/brush-edge.svg') no-repeat;
+    mask-position: calc((110% - var(--paint, -10%)) / 1.2) 0;
+    mask-size: 220% 100%;
+  }
+}
+
+.statement {
+  position: absolute;
+  top: calc(var(--smear-center) + var(--smear-width) * 0.012);
+  left: calc(var(--smear-width) * 0.051);
+  color: var(--color-page);
+  font: 400 calc(var(--smear-width) * 0.1123) / 0.96 var(--font-heading);
+  text-transform: uppercase;
+  translate: 0 -50%;
+}
+
+.caption {
+  position: absolute;
+  top: calc(var(--smear-center) + var(--smear-width) * 0.129 + max(#{rem(20)}, #{px(45)}));
+  left: calc(var(--smear-width) * 0.051);
+  max-width: 34em;
+  padding-right: var(--page-margin);
+  text-wrap: balance;
 }

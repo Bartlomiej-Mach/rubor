@@ -15,7 +15,7 @@ interface Size {
 }
 
 export interface Rig {
-  tip: Object3D;
+  contact: Object3D;
   float: Object3D;
   drift: { x: number; y: number; tiltX: number; tiltZ: number };
 }
@@ -24,13 +24,23 @@ const TURN = Math.PI * 2;
 const POUR = { duration: 0.9, ease: 'power2.inOut', overwrite: true };
 const FLOAT = { ease: 'sine.inOut', repeat: -1, yoyo: true };
 
-export const TIP = { x: -0.598, y: 7.096, z: -0.319 };
+export const CONTACT_Y = 6.197;
 const SLEEVE_WIDTH = 1.668;
 const PAINT_CENTER = 0.51;
-const TILT = MathUtils.degToRad(58);
+const TILT = MathUtils.degToRad(50);
 const WOBBLE = MathUtils.degToRad(3.5);
 
+const PHONE_WIDTH = 768;
+const TIP_Y = 7.096;
+
 const { lerp } = MathUtils;
+
+function getRest({ width, height }: Size, unit: number, cameraY: number) {
+  if (width >= PHONE_WIDTH) return { scale: 1, y: CONTACT_Y };
+  const scale = Math.min(width * 0.267, height * 0.123) * unit;
+  const tipY = cameraY + (0.5 - 0.418) * height * unit;
+  return { scale, y: tipY - (TIP_Y - CONTACT_Y) * scale };
+}
 
 export function enter(lipstick: Object3D, onUpdate: () => void) {
   if (prefersReducedMotion()) return;
@@ -48,18 +58,19 @@ export function levitate(drift: Rig['drift'], onUpdate: () => void) {
 }
 
 export function place(
-  { tip, float, drift }: Rig,
+  { contact, float, drift }: Rig,
   { travel, paint, leave }: SwipePose,
   smear: SmearBox,
   size: Size,
   camera: PerspectiveCamera,
 ) {
-  const rest = 1 - travel;
-  float.position.set(drift.x * rest, drift.y * rest, 0);
-  float.rotation.set(drift.tiltX * rest, 0, drift.tiltZ * rest);
+  const calm = 1 - travel;
+  float.position.set(drift.x * calm, drift.y * calm, 0);
+  float.rotation.set(drift.tiltX * calm, Math.PI * travel, drift.tiltZ * calm);
 
   const viewHeight = 2 * camera.position.z * Math.tan(MathUtils.degToRad(camera.fov / 2));
   const unit = viewHeight / size.height;
+  const rest = getRest(size, unit, camera.position.y);
   const bob = Math.sin(paint * Math.PI * 6) * smear.height * 0.02;
   const lift = leave * smear.height * 0.35;
   const left = lerp(smear.left + smear.width * paint, size.width * 1.1, leave);
@@ -67,11 +78,11 @@ export function place(
   const x = (left - size.width / 2) * unit;
   const y = camera.position.y - (top - size.height / 2) * unit;
   const arc = Math.sin(travel * Math.PI) * 0.4;
-  const sleeveWidth = Math.min(size.height * 0.29, smear.width * 0.32);
+  const sleeveWidth = Math.min(size.height * 0.29, smear.width * 0.35);
 
-  tip.position.set(lerp(TIP.x, x, travel), lerp(TIP.y, y, travel) + arc, lerp(TIP.z, 0, travel));
-  tip.rotation.z = TILT * travel - Math.sin(paint * Math.PI * 3) * WOBBLE;
-  tip.scale.setScalar(lerp(1, (sleeveWidth * unit) / SLEEVE_WIDTH, travel));
+  contact.position.set(x * travel, lerp(rest.y, y, travel) + arc, 0);
+  contact.rotation.z = (TILT - Math.sin(paint * Math.PI * 3) * WOBBLE) * travel;
+  contact.scale.setScalar(lerp(rest.scale, (sleeveWidth * unit) / SLEEVE_WIDTH, travel));
 }
 
 export function changeShade(

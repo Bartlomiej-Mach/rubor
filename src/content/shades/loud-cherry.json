@@ -5,6 +5,6 @@
   "paper": "#FFE1DA",
   "ink": "#6E0719",
   "smallText": "paper",
-  "widestWord": 2.784,
+  "wordWidths": [1.851, 2.784],
   "smear": "../../assets/images/smears/loud-cherry.webp"
 }

@@ -23,5 +23,8 @@
   position: absolute;
   inset: 0 0 auto;
   height: 100svh;
-  pointer-events: none;
+
+  @include phone {
+    clip-path: inset(0 0 calc(#{rem(194)} - var(--exit, 0) * 200svh));
+  }
 }

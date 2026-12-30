@@ -47,6 +47,15 @@ export default function Swipe({ shades }: Props) {
         height={smear.height}
         alt=""
       />
+      <h2 className={styles.statement}>
+        One swipe
+        <br />
+        is plenty
+      </h2>
+      <p className={`${styles.caption} text-body-l`} data-caption>
+        Pigment first, wax second. The colour you see on the tube is the colour you get on the first
+        pass.
+      </p>
     </section>
   );
 }

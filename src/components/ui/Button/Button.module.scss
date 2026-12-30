@@ -7,6 +7,11 @@
   background: var(--shade-paper);
   color: var(--shade-ink);
   white-space: nowrap;
+
+  @include phone {
+    order: 2;
+    height: rem(56);
+  }
   transition: background-color var(--duration-fast);
 
   @include hover {

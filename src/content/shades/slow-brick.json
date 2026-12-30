@@ -5,6 +5,6 @@
   "paper": "#FFE6DA",
   "ink": "#4F1A0E",
   "smallText": "paper",
-  "widestWord": 2.128,
+  "wordWidths": [2.057, 2.128],
   "smear": "../../assets/images/smears/slow-brick.webp"
 }

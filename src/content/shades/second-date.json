@@ -5,6 +5,6 @@
   "paper": "#FFE6E8",
   "ink": "#5E1E2A",
   "smallText": "page-ink",
-  "widestWord": 2.825,
+  "wordWidths": [2.825, 1.786],
   "smear": "../../assets/images/smears/second-date.webp"
 }

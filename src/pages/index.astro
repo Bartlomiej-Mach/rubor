@@ -1,5 +1,5 @@
 ---
-import Start from '~/components/home/Start/Start';
+import Opening from '~/components/home/Opening/Opening';
 import LipstickCanvas from '~/components/three/LipstickCanvas/LipstickCanvas';
 import { site } from '~/config/site';
 import BaseLayout from '~/layouts/BaseLayout.astro';
@@ -11,7 +11,7 @@ const shade = shades.find(({ id }) => id === $shadeId.get())!;
 ---
 
 <BaseLayout title={`${site.name} | ${site.headline}`} description={site.description} shade={shade}>
-  <Start client:load shades={shades}>
+  <Opening client:load shades={shades}>
     <LipstickCanvas client:only="react" shades={shades} />
-  </Start>
+  </Opening>
 </BaseLayout>

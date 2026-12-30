@@ -5,6 +5,6 @@
   "paper": "#FFDCE9",
   "ink": "#2C0619",
   "smallText": "paper",
-  "widestWord": 2.089,
+  "wordWidths": [1.69, 2.089],
   "smear": "../../assets/images/smears/late-plum.webp"
 }

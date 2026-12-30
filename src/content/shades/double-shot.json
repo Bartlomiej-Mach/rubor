@@ -5,6 +5,6 @@
   "paper": "#F8E2D6",
   "ink": "#2B100B",
   "smallText": "paper",
-  "widestWord": 2.741,
+  "wordWidths": [2.741, 1.842],
   "smear": "../../assets/images/smears/double-shot.webp"
 }

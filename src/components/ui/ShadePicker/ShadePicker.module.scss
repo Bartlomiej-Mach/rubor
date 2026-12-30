@@ -4,6 +4,11 @@
   display: flex;
   gap: rem(18);
   border: 0;
+
+  @include phone {
+    gap: 0;
+    justify-content: space-between;
+  }
 }
 
 .dot {
@@ -14,6 +19,11 @@
   background: var(--dot);
   color: var(--shade-paper);
   cursor: pointer;
+
+  @include phone {
+    width: rem(30);
+    height: rem(30);
+  }
 
   &:checked {
     border: rem(2) solid;

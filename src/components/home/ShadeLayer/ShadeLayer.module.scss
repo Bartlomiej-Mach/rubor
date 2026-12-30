@@ -5,7 +5,7 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: px(117) var(--page-margin) 0;
+  padding: max(#{rem(88)}, #{px(117)}) var(--page-margin) 0;
   background: var(--shade-base);
   color: var(--shade-paper);
   font: 400 calc(#{px(853)} / var(--widest-word)) / 0.95 var(--font-heading);
@@ -21,12 +21,22 @@
 }
 
 .word {
+  --exit-distance: 52vw;
+
   display: flex;
   overflow: clip;
   margin-inline: -0.02em;
+  translate: calc(var(--exit, 0) * -1 * var(--exit-distance));
 
   &:last-child {
     align-self: flex-end;
+    translate: calc(var(--exit, 0) * var(--exit-distance));
+  }
+
+  @include phone {
+    --exit-distance: 100vw;
+
+    font-size: calc(min(100vw - 2 * var(--page-margin), 52svh) / var(--word-width));
   }
 }
 
