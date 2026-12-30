@@ -23,6 +23,8 @@ export default function Swipe({ shades }: Props) {
         top: offsetTop,
         width: offsetWidth,
         height: offsetHeight,
+        stageWidth: section.current!.offsetWidth,
+        stageHeight: section.current!.offsetHeight,
       });
     });
     observer.observe(section.current!);

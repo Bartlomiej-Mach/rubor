@@ -21,6 +21,11 @@
     transition-delay: 0s;
   }
 
+  &[data-on-page='true'] [data-on-film] {
+    color: var(--color-page);
+    transition: color var(--duration-fast);
+  }
+
   a {
     text-decoration: none;
   }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import Film from '~/components/home/Film/Film';
 import Start from '~/components/home/Start/Start';
 import Swipe from '~/components/home/Swipe/Swipe';
 import type { Shade } from '~/utils/shade';
@@ -24,6 +25,7 @@ export default function Opening({ shades, children }: Props) {
         <div className={styles.lipstick} inert>
           {children}
         </div>
+        <Film />
       </div>
     </div>
   );

@@ -2,10 +2,10 @@
 
 .track {
   @include motion-ok {
-    height: 400svh;
+    height: 680svh;
 
     @include phone {
-      height: 320svh;
+      height: 525svh;
     }
   }
 }

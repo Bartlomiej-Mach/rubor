@@ -6,6 +6,7 @@ import {
   type Object3D,
   type PerspectiveCamera,
 } from 'three';
+import { PHONE_WIDTH } from '~/config/breakpoints';
 import { prefersReducedMotion } from '~/scripts/motion';
 import type { SmearBox, SwipePose } from '~/stores/swipe';
 
@@ -30,7 +31,6 @@ const PAINT_CENTER = 0.51;
 const TILT = MathUtils.degToRad(50);
 const WOBBLE = MathUtils.degToRad(3.5);
 
-const PHONE_WIDTH = 768;
 const TIP_Y = 7.096;
 
 const { lerp } = MathUtils;

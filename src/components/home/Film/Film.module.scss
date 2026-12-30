@@ -1,0 +1,52 @@
+@use 'abstracts' as *;
+
+.film {
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+  background: var(--color-ink);
+
+  @include motion-ok {
+    position: absolute;
+    inset: 0;
+    clip-path: var(--circle, circle(0));
+  }
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  opacity: 0.62;
+}
+
+.statement {
+  position: absolute;
+  top: 50%;
+  inset-inline: px(98);
+  color: var(--color-page);
+  font: 400 #{px(163)} / 1.055 var(--font-heading);
+  text-transform: uppercase;
+  translate: 0 -50%;
+
+  @include phone {
+    inset-inline: var(--page-margin);
+    font-size: min(var(--text-display-m), 8.5svh);
+  }
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+
+  @include phone {
+    display: inline;
+    white-space: normal;
+  }
+}
