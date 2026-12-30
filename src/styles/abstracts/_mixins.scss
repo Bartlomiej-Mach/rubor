@@ -17,3 +17,9 @@
     @content;
   }
 }
+
+@mixin motion-reduced {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

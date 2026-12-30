@@ -1,21 +1,26 @@
 @use 'abstracts' as *;
 
 .track {
+  --length: #{svh(1333)};
+
   position: relative;
 
-  @include motion-ok {
-    height: svh(828);
+  @include phone {
+    --length: #{svh(1004)};
+  }
 
-    @include phone {
-      height: svh(634);
-    }
+  @include motion-ok {
+    height: var(--length);
   }
 }
 
 .tryOnAnchor {
   position: absolute;
-  inset: auto 0 0;
-  height: lvh(100);
+  top: calc(3 * var(--screen));
+
+  @include motion-ok {
+    top: calc((var(--length) - #{lvh(100)}) * 0.583);
+  }
 }
 
 .stage {
@@ -32,6 +37,7 @@
 
 .lipstick {
   position: absolute;
+  z-index: 2;
   inset: 0 0 auto;
   height: svh(100);
 

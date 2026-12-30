@@ -1,11 +1,14 @@
 @use 'abstracts' as *;
 
 .button {
+  display: grid;
+  place-items: center;
   height: rem(60);
   padding-inline: rem(72);
   border-radius: var(--radius-pill);
   background: var(--shade-paper);
   color: var(--shade-ink);
+  text-decoration: none;
   white-space: nowrap;
   transition: background-color var(--duration-fast);
 

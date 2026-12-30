@@ -2,7 +2,8 @@ import { useStore } from '@nanostores/react';
 import { useEffect, useRef } from 'react';
 import { site } from '~/config/site';
 import { $bagCount } from '~/stores/bag';
-import { $filmCircle, $isTryOnShown } from '~/stores/film';
+import { $filmCircle, type Circle } from '~/stores/film';
+import { $isTryOnShown, $refillEdges } from '~/stores/refill';
 import { $isPageCovered } from '~/stores/swipe';
 import styles from './SiteHeader.module.scss';
 
@@ -13,17 +14,27 @@ export default function SiteHeader() {
 
   const header = useRef<HTMLElement>(null);
 
-  useEffect(
-    () =>
-      $filmCircle.subscribe(({ x, y, radius }) =>
-        header.current!.querySelectorAll('a, button').forEach((element) => {
-          const { left, top, width, height } = element.getBoundingClientRect();
-          const distance = Math.hypot(left + width / 2 - x, top + height / 2 - y);
-          element.toggleAttribute('data-on-film', distance < radius);
-        }),
-      ),
-    [],
-  );
+  useEffect(() => {
+    const mark = (name: string, isUnder: (x: number, y: number) => boolean) =>
+      header.current!.querySelectorAll('a, button').forEach((element) => {
+        const { left, top, width, height } = element.getBoundingClientRect();
+        element.toggleAttribute(name, isUnder(left + width / 2, top + height / 2));
+      });
+    const isInside = ({ x, y, radius }: Circle, left: number, top: number) =>
+      Math.hypot(left - x, top - y) < radius;
+
+    const stopFilm = $filmCircle.subscribe((circle) =>
+      mark('data-on-film', (left, top) => isInside(circle, left, top)),
+    );
+    const stopRefill = $refillEdges.subscribe((edges) => {
+      mark('data-on-refill', (_, top) => top > edges.top);
+      mark('data-on-flood', (left, top) => isInside(edges.flood, left, top));
+    });
+    return () => {
+      stopFilm();
+      stopRefill();
+    };
+  }, []);
 
   return (
     <header

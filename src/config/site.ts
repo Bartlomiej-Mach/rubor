@@ -6,3 +6,4 @@ export const site = {
 } as const;
 
 export const lipstickPrice = 24;
+export const refillPrice = 14;

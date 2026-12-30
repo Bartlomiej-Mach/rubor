@@ -7,7 +7,7 @@ import ShadePicker from '~/components/ui/ShadePicker/ShadePicker';
 import { finishes, type Finish } from '~/config/finishes';
 import { lipstickPrice } from '~/config/site';
 import { addToBag } from '~/stores/bag';
-import { $isTryOnShown } from '~/stores/film';
+import { $isTryOnShown } from '~/stores/refill';
 import { $shadeId, chooseShade } from '~/stores/shade';
 import { formatPrice } from '~/utils/format';
 import type { Shade } from '~/utils/shade';

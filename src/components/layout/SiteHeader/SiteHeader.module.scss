@@ -36,6 +36,19 @@
     transition: color var(--duration-fast);
   }
 
+  &[data-on-page='true'] [data-on-refill] {
+    color: var(--shade-small-text);
+    transition: color var(--duration-fast);
+
+    &.logo {
+      color: var(--shade-paper);
+    }
+
+    &[data-on-flood] {
+      color: var(--refill-small-text);
+    }
+  }
+
   a {
     text-decoration: none;
   }

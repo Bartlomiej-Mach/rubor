@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import Film from '~/components/home/Film/Film';
+import Refill from '~/components/home/Refill/Refill';
 import Start from '~/components/home/Start/Start';
 import Swipe from '~/components/home/Swipe/Swipe';
 import TryOn from '~/components/home/TryOn/TryOn';
@@ -29,6 +30,7 @@ export default function Opening({ shades, children }: Props) {
         </div>
         <Film />
         <TryOn shades={shades} />
+        <Refill shades={shades} />
       </div>
     </div>
   );

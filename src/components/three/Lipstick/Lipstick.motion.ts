@@ -10,7 +10,7 @@ import { PHONE_WIDTH } from '~/config/breakpoints';
 import { prefersReducedMotion } from '~/scripts/motion';
 import type { SmearBox, SwipePose } from '~/stores/swipe';
 
-interface Size {
+export interface Size {
   width: number;
   height: number;
 }
@@ -31,12 +31,15 @@ const PAINT_CENTER = 0.51;
 const TILT = MathUtils.degToRad(50);
 const WOBBLE = MathUtils.degToRad(3.5);
 
-const TIP_Y = 7.096;
+export const TIP_Y = 7.096;
 const PHONE_TIP_TOP = 0.418;
 const PHONE_CONTROLS_HEIGHT = 194;
 const CASE_RING_DEPTH = 4.5;
 
 const { lerp } = MathUtils;
+
+export const getUnit = ({ height }: Size, { position, fov }: PerspectiveCamera) =>
+  (2 * position.z * Math.tan(MathUtils.degToRad(fov / 2))) / height;
 
 function getRest({ width, height }: Size, unit: number, cameraY: number) {
   if (width >= PHONE_WIDTH) return { scale: 1, y: CONTACT_Y };
@@ -72,8 +75,7 @@ export function place(
   float.position.set(drift.x * calm, drift.y * calm, 0);
   float.rotation.set(drift.tiltX * calm, Math.PI * travel, drift.tiltZ * calm);
 
-  const viewHeight = 2 * camera.position.z * Math.tan(MathUtils.degToRad(camera.fov / 2));
-  const unit = viewHeight / size.height;
+  const unit = getUnit(size, camera);
   const rest = getRest(size, unit, camera.position.y);
   const bob = Math.sin(paint * Math.PI * 6) * smear.height * 0.02;
   const lift = leave * smear.height * 0.35;
