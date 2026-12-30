@@ -1,0 +1,36 @@
+---
+import '~/styles/main.scss';
+import { Font } from 'astro:assets';
+import Seo from '~/components/layout/Seo/Seo.astro';
+import SiteHeader from '~/components/layout/SiteHeader/SiteHeader';
+import { getShadeVariables, type Shade } from '~/utils/shade';
+
+interface Props {
+  title: string;
+  description: string;
+  shade: Shade;
+}
+
+const { title, description, shade } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" style={getShadeVariables(shade)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={shade.base} />
+    <Font cssVariable="--font-anton" preload />
+    <Font cssVariable="--font-instrument-sans" preload />
+    <Seo title={title} description={description} />
+  </head>
+  <body>
+    <a class="visually-hidden" href="#main">
+      Skip to content
+    </a>
+    <SiteHeader client:load />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

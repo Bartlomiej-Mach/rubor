@@ -1,0 +1,10 @@
+{
+  "name": "Bubble Trouble",
+  "order": 4,
+  "base": "#E6578A",
+  "paper": "#FFEAF1",
+  "ink": "#7C1240",
+  "smallText": "page-ink",
+  "widestWord": 3.12,
+  "smear": "../../assets/images/smears/bubble-trouble.webp"
+}

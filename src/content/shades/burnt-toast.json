@@ -1,0 +1,10 @@
+{
+  "name": "Burnt Toast",
+  "order": 6,
+  "base": "#B97B5E",
+  "paper": "#FFEFE4",
+  "ink": "#553122",
+  "smallText": "page-ink",
+  "widestWord": 2.322,
+  "smear": "../../assets/images/smears/burnt-toast.webp"
+}

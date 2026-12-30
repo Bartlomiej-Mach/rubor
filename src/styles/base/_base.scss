@@ -1,0 +1,13 @@
+@use 'abstracts' as *;
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font: 400 var(--text-body-m) / var(--leading-body) var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: #{rem(2)} solid currentcolor;
+  outline-offset: #{rem(4)};
+}

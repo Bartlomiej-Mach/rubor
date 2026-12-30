@@ -1,0 +1,27 @@
+@use 'abstracts' as *;
+
+.track {
+  @include motion-ok {
+    height: 400svh;
+
+    @include phone {
+      height: 320svh;
+    }
+  }
+}
+
+.stage {
+  position: relative;
+
+  @include motion-ok {
+    height: 100svh;
+    overflow: clip;
+  }
+}
+
+.lipstick {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  pointer-events: none;
+}

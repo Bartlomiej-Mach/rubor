@@ -1,0 +1,38 @@
+@use 'abstracts' as *;
+
+.picker {
+  display: flex;
+  gap: rem(18);
+  border: 0;
+}
+
+.dot {
+  appearance: none;
+  width: rem(36);
+  height: rem(36);
+  border-radius: 50%;
+  background: var(--dot);
+  color: var(--shade-paper);
+  cursor: pointer;
+
+  &:checked {
+    border: rem(2) solid;
+    box-shadow:
+      0 0 0 rem(5) var(--shade-base),
+      0 0 0 rem(7) currentcolor;
+  }
+
+  &:checked:focus-visible {
+    outline-offset: rem(10);
+  }
+
+  @include motion-ok {
+    transition: scale var(--duration-fast);
+  }
+
+  @include hover {
+    &:not(:checked) {
+      scale: 1.12;
+    }
+  }
+}

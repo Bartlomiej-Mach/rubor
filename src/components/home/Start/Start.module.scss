@@ -1,0 +1,27 @@
+@use 'abstracts' as *;
+
+.start {
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+}
+
+.lipstick {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.controls {
+  position: absolute;
+  inset: auto var(--page-margin) var(--page-margin);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: var(--shade-small-text);
+  transition: color var(--duration-fast);
+}
+
+.details {
+  margin-bottom: rem(39);
+}

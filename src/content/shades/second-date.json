@@ -1,0 +1,10 @@
+{
+  "name": "Second Date",
+  "order": 7,
+  "base": "#C65D6E",
+  "paper": "#FFE6E8",
+  "ink": "#5E1E2A",
+  "smallText": "page-ink",
+  "widestWord": 2.825,
+  "smear": "../../assets/images/smears/second-date.webp"
+}

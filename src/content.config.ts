@@ -1,0 +1,22 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const hexColor = z.string().regex(/^#[0-9A-F]{6}$/);
+
+const shades = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/shades' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      order: z.number().int().positive(),
+      base: hexColor,
+      paper: hexColor,
+      ink: hexColor,
+      smallText: z.enum(['paper', 'page-ink']),
+      widestWord: z.number().positive(),
+      smear: image(),
+    }),
+});
+
+export const collections = { shades };

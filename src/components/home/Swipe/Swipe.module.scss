@@ -1,0 +1,32 @@
+@use 'abstracts' as *;
+
+.swipe {
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+
+  @include motion-ok {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.smear {
+  --smear-width: 97.4vw;
+
+  position: absolute;
+  top: calc(58.6svh - var(--smear-width) * 0.36 * 0.51);
+  left: 0;
+  width: var(--smear-width);
+  max-width: none;
+  height: auto;
+
+  @include phone {
+    --smear-width: 100vw;
+  }
+
+  @include motion-ok {
+    mask: url('../../../assets/images/brush-edge.svg') calc(100% - var(--paint, 0%)) 0 / 200% 100%
+      no-repeat;
+  }
+}

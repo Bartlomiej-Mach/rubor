@@ -1,0 +1,10 @@
+{
+  "name": "Late Plum",
+  "order": 3,
+  "base": "#5A1238",
+  "paper": "#FFDCE9",
+  "ink": "#2C0619",
+  "smallText": "paper",
+  "widestWord": 2.089,
+  "smear": "../../assets/images/smears/late-plum.webp"
+}

@@ -1,0 +1,28 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import Swipe from '~/components/home/Swipe/Swipe';
+import type { Shade } from '~/utils/shade';
+import styles from './Opening.module.scss';
+import { playOpening } from './Opening.motion';
+
+interface Props {
+  shades: Shade[];
+  children: ReactNode;
+}
+
+export default function Opening({ shades, children }: Props) {
+  const track = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+
+  useEffect(() => playOpening(track.current!, stage.current!), []);
+
+  return (
+    <div ref={track} className={styles.track}>
+      <div ref={stage} className={styles.stage}>
+        <Swipe shades={shades} />
+        <div className={styles.lipstick} aria-hidden="true">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}

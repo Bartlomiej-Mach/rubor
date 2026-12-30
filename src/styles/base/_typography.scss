@@ -1,0 +1,19 @@
+$headings: 'display-l', 'display-m', 'display-s', 'heading-row', 'heading-card', 'logo';
+$bodies: 'body-l', 'body-m', 'body-s';
+
+@each $name in $headings {
+  .text-#{$name} {
+    font: 400 var(--text-#{$name}) / var(--leading-#{$name}) var(--font-heading);
+    text-transform: uppercase;
+  }
+}
+
+@each $name in $bodies {
+  .text-#{$name} {
+    font: 400 var(--text-#{$name}) / var(--leading-body) var(--font-body);
+  }
+}
+
+.text-label {
+  font: 600 var(--text-label) / var(--leading-label) var(--font-body);
+}

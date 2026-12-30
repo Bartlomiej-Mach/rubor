@@ -1,0 +1,47 @@
+@use 'abstracts' as *;
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: px(117) var(--page-margin) 0;
+  background: var(--shade-base);
+  color: var(--shade-paper);
+  font: 400 calc(#{px(853)} / var(--widest-word)) / 0.95 var(--font-heading);
+  text-transform: uppercase;
+
+  &[data-pouring='true'] {
+    animation: pour var(--duration-pour) var(--ease-pour) backwards;
+
+    .letter {
+      animation: rise 600ms var(--ease-rise) calc(250ms + var(--letter) * 40ms) backwards;
+    }
+  }
+}
+
+.word {
+  display: flex;
+  overflow: clip;
+  margin-inline: -0.02em;
+
+  &:last-child {
+    align-self: flex-end;
+  }
+}
+
+@keyframes pour {
+  from {
+    clip-path: circle(0 at var(--pour-x) var(--pour-y));
+  }
+
+  to {
+    clip-path: circle(var(--pour-radius) at var(--pour-x) var(--pour-y));
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 100%;
+  }
+}

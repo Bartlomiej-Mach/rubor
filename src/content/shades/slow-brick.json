@@ -1,0 +1,10 @@
+{
+  "name": "Slow Brick",
+  "order": 5,
+  "base": "#A8432B",
+  "paper": "#FFE6DA",
+  "ink": "#4F1A0E",
+  "smallText": "paper",
+  "widestWord": 2.128,
+  "smear": "../../assets/images/smears/slow-brick.webp"
+}

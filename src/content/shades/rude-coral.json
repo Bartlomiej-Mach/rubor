@@ -1,0 +1,10 @@
+{
+  "name": "Rude Coral",
+  "order": 2,
+  "base": "#F55634",
+  "paper": "#FFF0E6",
+  "ink": "#7E1D08",
+  "smallText": "page-ink",
+  "widestWord": 2.32,
+  "smear": "../../assets/images/smears/rude-coral.webp"
+}

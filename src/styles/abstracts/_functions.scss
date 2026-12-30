@@ -1,0 +1,16 @@
+@use 'sass:math';
+
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+@function fluid($phone, $desktop) {
+  $slope: math.div($desktop - $phone, 1920 - 390);
+  $base: $phone - $slope * 390;
+
+  @return clamp(#{rem($phone)}, #{rem($base)} + #{$slope * 100vw}, #{rem($desktop)});
+}
+
+@function px($value) {
+  @return calc(#{$value} * var(--px));
+}
