@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { prefersReducedMotion } from '~/scripts/motion';
-import { $filmGrowth } from '~/stores/film';
+import { $filmPose } from '~/stores/film';
 import { $swipePose } from '~/stores/swipe';
 
 function createSwipe(stage: HTMLElement, caption: gsap.core.Timeline) {
@@ -26,13 +26,14 @@ function createSwipe(stage: HTMLElement, caption: gsap.core.Timeline) {
 }
 
 function createFilm(stage: HTMLElement) {
-  const film = { growth: $filmGrowth.get() };
-  const publish = () => $filmGrowth.set(film.growth);
+  const pose = { ...$filmPose.get() };
+  const dim = stage.querySelector('[data-dim]');
+  const publish = () => $filmPose.set({ ...pose });
 
   const timeline = gsap
     .timeline({ defaults: { ease: 'none' }, onUpdate: publish })
-    .to(film, { growth: 1, duration: 0.37, ease: 'sine.inOut' }, 0)
-    .from(stage.querySelector('[data-dim]'), { opacity: 0, duration: 0.1 }, 0.38)
+    .to(pose, { growth: 1, duration: 0.37, ease: 'sine.inOut' }, 0)
+    .from(dim, { opacity: 0, duration: 0.1 }, 0.38)
     .from(stage.querySelectorAll('[data-word]'), { opacity: 0, duration: 0.06 }, 0.38)
     .fromTo(
       stage.querySelectorAll('[data-word] > span'),
@@ -40,7 +41,9 @@ function createFilm(stage: HTMLElement) {
       { opacity: 1, duration: 0.06, stagger: 0.022 },
       0.46,
     )
-    .to({}, { duration: 0.1 });
+    .to([dim, stage.querySelector('[data-statement]')], { opacity: 0, duration: 0.08 }, 1.02)
+    .to(pose, { retreat: 1, duration: 0.3, ease: 'sine.inOut' }, 1.08)
+    .to({}, { duration: 0.12 });
 
   return { timeline, publish };
 }
@@ -56,11 +59,9 @@ export function playOpening(track: HTMLElement, stage: HTMLElement) {
     .timeline({
       scrollTrigger: {
         trigger: track,
-        pin: stage,
-        pinSpacing: false,
         scrub: 0.7,
         start: 'top top',
-        end: 'bottom bottom',
+        end: () => `+=${track.offsetHeight - stage.offsetHeight}`,
         onRefresh: () => {
           swipe.publish();
           film.publish();

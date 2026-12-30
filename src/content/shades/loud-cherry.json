@@ -6,5 +6,10 @@
   "ink": "#6E0719",
   "smallText": "paper",
   "wordWidths": [1.851, 2.784],
-  "smear": "../../assets/images/smears/loud-cherry.webp"
+  "smear": "../../assets/images/smears/loud-cherry.webp",
+  "swatches": {
+    "matte": "../../assets/images/swatches/matte/loud-cherry.webp",
+    "satin": "../../assets/images/swatches/satin/loud-cherry.webp",
+    "gloss": "../../assets/images/swatches/gloss/loud-cherry.webp"
+  }
 }

@@ -7,14 +7,25 @@
   background: var(--shade-paper);
   color: var(--shade-ink);
   white-space: nowrap;
+  transition: background-color var(--duration-fast);
 
   @include phone {
     order: 2;
     height: rem(56);
   }
-  transition: background-color var(--duration-fast);
 
   @include hover {
     background: var(--color-white);
+  }
+
+  &[data-tone='ink'] {
+    min-width: px(269);
+    padding-inline: rem(24);
+    background: var(--color-ink);
+    color: var(--color-page);
+
+    @include hover {
+      background: var(--shade-ink);
+    }
   }
 }

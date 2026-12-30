@@ -1,11 +1,11 @@
 @use 'abstracts' as *;
 
 .swipe {
-  --smear-width: min(97.4vw, 205svh);
-  --smear-center: 58.6svh;
+  --smear-width: min(97.4vw, #{svh(205)});
+  --smear-center: #{svh(58.6)};
 
   position: relative;
-  height: 100svh;
+  height: lvh(100);
   overflow: clip;
   background: var(--color-page);
 

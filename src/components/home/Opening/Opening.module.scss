@@ -1,20 +1,30 @@
 @use 'abstracts' as *;
 
 .track {
+  position: relative;
+
   @include motion-ok {
-    height: 680svh;
+    height: svh(828);
 
     @include phone {
-      height: 525svh;
+      height: svh(634);
     }
   }
+}
+
+.tryOnAnchor {
+  position: absolute;
+  inset: auto 0 0;
+  height: lvh(100);
 }
 
 .stage {
   position: relative;
 
   @include motion-ok {
-    height: 100svh;
+    position: sticky;
+    top: 0;
+    height: lvh(100);
     overflow: clip;
   }
 }
@@ -22,9 +32,9 @@
 .lipstick {
   position: absolute;
   inset: 0 0 auto;
-  height: 100svh;
+  height: svh(100);
 
   @include phone {
-    clip-path: inset(0 0 calc(#{rem(194)} - var(--exit, 0) * 200svh));
+    clip-path: inset(0 0 calc(#{rem(194)} - var(--exit, 0) * #{svh(200)}));
   }
 }

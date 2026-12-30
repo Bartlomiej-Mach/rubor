@@ -2,12 +2,13 @@
 
 .film {
   position: relative;
-  height: 100svh;
+  height: lvh(100);
   overflow: clip;
   background: var(--color-ink);
 
   @include motion-ok {
     position: absolute;
+    z-index: 1;
     inset: 0;
     clip-path: var(--circle, circle(0));
   }
@@ -28,7 +29,7 @@
 
 .statement {
   position: absolute;
-  top: 50%;
+  top: svh(50);
   inset-inline: px(98);
   color: var(--color-page);
   font: 400 #{px(163)} / 1.055 var(--font-heading);
@@ -37,7 +38,7 @@
 
   @include phone {
     inset-inline: var(--page-margin);
-    font-size: min(var(--text-display-m), 8.5svh);
+    font-size: min(var(--text-display-m), svh(8.5));
   }
 }
 

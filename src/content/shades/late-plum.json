@@ -6,5 +6,10 @@
   "ink": "#2C0619",
   "smallText": "paper",
   "wordWidths": [1.69, 2.089],
-  "smear": "../../assets/images/smears/late-plum.webp"
+  "smear": "../../assets/images/smears/late-plum.webp",
+  "swatches": {
+    "matte": "../../assets/images/swatches/matte/late-plum.webp",
+    "satin": "../../assets/images/swatches/satin/late-plum.webp",
+    "gloss": "../../assets/images/swatches/gloss/late-plum.webp"
+  }
 }

@@ -2,14 +2,14 @@
 
 .start {
   position: relative;
-  height: 100svh;
+  height: lvh(100);
   overflow: clip;
 }
 
 .controls {
   position: absolute;
   z-index: 1;
-  inset: auto var(--page-margin) var(--page-margin);
+  inset: auto var(--page-margin) calc(var(--page-margin) + var(--toolbar));
   display: flex;
   align-items: flex-end;
   justify-content: space-between;

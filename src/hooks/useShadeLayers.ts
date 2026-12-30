@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { prefersReducedMotion } from '~/scripts/motion';
+import { $shadeId } from '~/stores/shade';
 import type { Shade } from '~/utils/shade';
 
 export interface Point {
@@ -13,8 +14,25 @@ export interface Layer {
   origin: Point | null;
 }
 
-export function useShadeLayers(initialShade: Shade) {
-  const [layers, setLayers] = useState<Layer[]>([{ key: 0, shade: initialShade, origin: null }]);
+const findShade = (shades: Shade[], shadeId: string) => shades.find(({ id }) => id === shadeId)!;
+
+export function useShadeLayers(shades: Shade[]) {
+  const [layers, setLayers] = useState<Layer[]>(() => [
+    { key: 0, shade: findShade(shades, $shadeId.get()), origin: null },
+  ]);
+
+  useEffect(
+    () =>
+      $shadeId.listen((shadeId) =>
+        setLayers((current) => {
+          const { key, shade } = current.at(-1)!;
+          return shade.id === shadeId
+            ? current
+            : [{ key: key + 1, shade: findShade(shades, shadeId), origin: null }];
+        }),
+      ),
+    [shades],
+  );
 
   const pour = (shade: Shade, origin: Point) =>
     setLayers((current) => {

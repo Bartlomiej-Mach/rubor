@@ -32,5 +32,9 @@ const { title, description, shade } = Astro.props;
     <main id="main" tabindex="-1">
       <slot />
     </main>
+    <script>
+      import { initViewport } from '~/scripts/viewport';
+      initViewport();
+    </script>
   </body>
 </html>

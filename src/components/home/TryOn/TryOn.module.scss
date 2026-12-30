@@ -1,0 +1,120 @@
+@use 'abstracts' as *;
+
+.tryOn {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: lvh(100);
+  padding-bottom: var(--toolbar);
+  overflow: clip;
+  isolation: isolate;
+  background: var(--color-page);
+
+  @include phone {
+    grid-template: 1fr auto / 100%;
+  }
+
+  @include motion-ok {
+    position: absolute;
+    inset: 0 0 auto;
+    visibility: hidden;
+
+    &[data-shown='true'] {
+      visibility: visible;
+    }
+  }
+}
+
+.lips {
+  background: var(--shade-base);
+
+  @include phone {
+    margin-bottom: rem(-24);
+  }
+
+  @include motion-ok {
+    transition: background-color var(--duration-pour) var(--ease-pour);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: rem(72) max(#{px(80)}, #{rem(32)}) px(24);
+
+  @include phone {
+    z-index: 1;
+    padding: rem(20) var(--page-margin) rem(56);
+    border-radius: rem(24) rem(24) 0 0;
+    background: var(--color-page);
+  }
+}
+
+.title {
+  font: 400 #{px(152)} / 1.1 var(--font-heading);
+  text-transform: uppercase;
+
+  @include phone {
+    position: absolute;
+    top: rem(80);
+    left: var(--page-margin);
+    color: var(--shade-paper);
+    font-size: min(
+      (100vw - 2 * var(--page-margin)) / 3.4,
+      max(#{rem(56)}, #{svh(22)} - #{rem(82)})
+    );
+    line-height: 1.1;
+  }
+
+  @include motion-ok {
+    transition: color var(--duration-pour) var(--ease-pour);
+  }
+}
+
+.intro {
+  max-width: rem(550);
+  margin-bottom: px(48);
+
+  @include phone {
+    display: none;
+  }
+}
+
+.order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: px(24);
+  margin-top: px(46);
+
+  @include phone {
+    flex-flow: column;
+    align-items: stretch;
+    gap: rem(24);
+    margin-top: rem(18);
+  }
+}
+
+.shade {
+  display: grid;
+  gap: rem(16);
+
+  @include phone {
+    gap: rem(14);
+  }
+}
+
+.choice {
+  display: flex;
+  justify-content: space-between;
+}
+
+.finish {
+  display: none;
+
+  @include phone {
+    display: inline;
+  }
+}

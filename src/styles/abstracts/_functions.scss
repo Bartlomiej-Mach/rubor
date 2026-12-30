@@ -14,3 +14,11 @@
 @function px($value) {
   @return calc(#{$value} * var(--px));
 }
+
+@function svh($value) {
+  @return calc(#{$value} * var(--svh));
+}
+
+@function lvh($value) {
+  @return calc(#{$value} * var(--lvh));
+}

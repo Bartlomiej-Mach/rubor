@@ -21,6 +21,16 @@
     transition-delay: 0s;
   }
 
+  &[data-on-try-on='true'] .logo {
+    color: var(--shade-paper);
+  }
+
+  &[data-on-try-on='true'] {
+    @include phone {
+      color: var(--shade-small-text);
+    }
+  }
+
   &[data-on-page='true'] [data-on-film] {
     color: var(--color-page);
     transition: color var(--duration-fast);
@@ -35,7 +45,10 @@
   color: var(--shade-paper);
 }
 
-.shades {
+.links {
+  display: flex;
+  gap: rem(42);
+
   @include phone {
     display: none;
   }
@@ -45,7 +58,8 @@
   display: flex;
   gap: rem(75);
 
-  > * {
+  a,
+  button {
     @include hover {
       text-decoration: underline;
       text-underline-offset: rem(4);

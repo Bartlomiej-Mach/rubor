@@ -1,6 +1,10 @@
 @use 'abstracts' as *;
 
 .picker {
+  --dot-size: #{rem(36)};
+  --ring: var(--shade-paper);
+  --ring-gap: var(--shade-base);
+
   display: flex;
   gap: rem(18);
   border: 0;
@@ -9,15 +13,29 @@
     gap: 0;
     justify-content: space-between;
   }
+
+  &[data-tone='page'] {
+    --ring: var(--color-ink);
+    --ring-gap: var(--color-page);
+
+    --dot-size: max(#{px(36)}, #{rem(28)});
+
+    gap: px(18);
+
+    @include phone {
+      gap: 0;
+      padding-inline: rem(7);
+    }
+  }
 }
 
 .dot {
   appearance: none;
-  width: rem(36);
-  height: rem(36);
+  width: var(--dot-size);
+  height: var(--dot-size);
   border-radius: 50%;
   background: var(--dot);
-  color: var(--shade-paper);
+  color: var(--ring);
   cursor: pointer;
 
   @include phone {
@@ -28,7 +46,7 @@
   &:checked {
     border: rem(2) solid;
     box-shadow:
-      0 0 0 rem(5) var(--shade-base),
+      0 0 0 rem(5) var(--ring-gap),
       0 0 0 rem(7) currentcolor;
   }
 

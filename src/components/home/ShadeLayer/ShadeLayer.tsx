@@ -9,13 +9,7 @@ interface Props {
   onSettle: () => void;
 }
 
-const getPourVariables = ({ x, y }: Point) => {
-  const radius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y),
-  );
-  return { '--pour-x': `${x}px`, '--pour-y': `${y}px`, '--pour-radius': `${radius}px` };
-};
+const getPourVariables = ({ x, y }: Point) => ({ '--pour-x': `${x}px`, '--pour-y': `${y}px` });
 
 export default function ShadeLayer({ shade, origin, onSettle }: Props) {
   const variables = {

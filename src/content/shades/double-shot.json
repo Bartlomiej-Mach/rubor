@@ -6,5 +6,10 @@
   "ink": "#2B100B",
   "smallText": "paper",
   "wordWidths": [2.741, 1.842],
-  "smear": "../../assets/images/smears/double-shot.webp"
+  "smear": "../../assets/images/smears/double-shot.webp",
+  "swatches": {
+    "matte": "../../assets/images/swatches/matte/double-shot.webp",
+    "satin": "../../assets/images/swatches/satin/double-shot.webp",
+    "gloss": "../../assets/images/swatches/gloss/double-shot.webp"
+  }
 }

@@ -32,13 +32,17 @@ const TILT = MathUtils.degToRad(50);
 const WOBBLE = MathUtils.degToRad(3.5);
 
 const TIP_Y = 7.096;
+const PHONE_TIP_TOP = 0.418;
+const PHONE_CONTROLS_HEIGHT = 194;
+const CASE_RING_DEPTH = 4.5;
 
 const { lerp } = MathUtils;
 
 function getRest({ width, height }: Size, unit: number, cameraY: number) {
   if (width >= PHONE_WIDTH) return { scale: 1, y: CONTACT_Y };
-  const scale = Math.min(width * 0.267, height * 0.123) * unit;
-  const tipY = cameraY + (0.5 - 0.418) * height * unit;
+  const visibleHeight = height * (1 - PHONE_TIP_TOP) - PHONE_CONTROLS_HEIGHT;
+  const scale = Math.min(width * 0.2, visibleHeight / CASE_RING_DEPTH) * unit;
+  const tipY = cameraY + (0.5 - PHONE_TIP_TOP) * height * unit;
   return { scale, y: tipY - (TIP_Y - CONTACT_Y) * scale };
 }
 

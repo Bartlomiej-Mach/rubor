@@ -6,5 +6,10 @@
   "ink": "#5E1E2A",
   "smallText": "page-ink",
   "wordWidths": [2.825, 1.786],
-  "smear": "../../assets/images/smears/second-date.webp"
+  "smear": "../../assets/images/smears/second-date.webp",
+  "swatches": {
+    "matte": "../../assets/images/swatches/matte/second-date.webp",
+    "satin": "../../assets/images/swatches/satin/second-date.webp",
+    "gloss": "../../assets/images/swatches/gloss/second-date.webp"
+  }
 }

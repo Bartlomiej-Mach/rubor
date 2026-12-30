@@ -16,6 +16,7 @@ const shades = defineCollection({
       smallText: z.enum(['paper', 'page-ink']),
       wordWidths: z.tuple([z.number().positive(), z.number().positive()]),
       smear: image(),
+      swatches: z.object({ matte: image(), satin: image(), gloss: image() }),
     }),
 });
 

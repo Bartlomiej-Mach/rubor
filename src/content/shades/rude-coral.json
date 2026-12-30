@@ -6,5 +6,10 @@
   "ink": "#7E1D08",
   "smallText": "page-ink",
   "wordWidths": [1.855, 2.32],
-  "smear": "../../assets/images/smears/rude-coral.webp"
+  "smear": "../../assets/images/smears/rude-coral.webp",
+  "swatches": {
+    "matte": "../../assets/images/swatches/matte/rude-coral.webp",
+    "satin": "../../assets/images/swatches/satin/rude-coral.webp",
+    "gloss": "../../assets/images/swatches/gloss/rude-coral.webp"
+  }
 }

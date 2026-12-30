@@ -6,5 +6,10 @@
   "ink": "#4F1A0E",
   "smallText": "paper",
   "wordWidths": [2.057, 2.128],
-  "smear": "../../assets/images/smears/slow-brick.webp"
+  "smear": "../../assets/images/smears/slow-brick.webp",
+  "swatches": {
+    "matte": "../../assets/images/swatches/matte/slow-brick.webp",
+    "satin": "../../assets/images/swatches/satin/slow-brick.webp",
+    "gloss": "../../assets/images/swatches/gloss/slow-brick.webp"
+  }
 }

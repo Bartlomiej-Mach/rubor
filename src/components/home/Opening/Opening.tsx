@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import Film from '~/components/home/Film/Film';
 import Start from '~/components/home/Start/Start';
 import Swipe from '~/components/home/Swipe/Swipe';
+import TryOn from '~/components/home/TryOn/TryOn';
 import type { Shade } from '~/utils/shade';
 import styles from './Opening.module.scss';
 import { playOpening } from './Opening.motion';
@@ -19,6 +20,7 @@ export default function Opening({ shades, children }: Props) {
 
   return (
     <div ref={track} className={styles.track}>
+      <div id="try-on" className={styles.tryOnAnchor} />
       <div ref={stage} className={styles.stage}>
         <Start shades={shades} />
         <Swipe shades={shades} />
@@ -26,6 +28,7 @@ export default function Opening({ shades, children }: Props) {
           {children}
         </div>
         <Film />
+        <TryOn shades={shades} />
       </div>
     </div>
   );

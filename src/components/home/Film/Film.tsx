@@ -26,7 +26,7 @@ export default function Film() {
         <source src={desktopVideo} type="video/webm" />
       </video>
       <div className={styles.dim} data-dim />
-      <p className={styles.statement}>
+      <p className={styles.statement} data-statement>
         {lines.map((line) => (
           <span key={line} className={styles.line}>
             {line.split(' ').map((word, index) => (

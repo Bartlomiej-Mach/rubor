@@ -6,5 +6,10 @@
   "ink": "#7C1240",
   "smallText": "page-ink",
   "wordWidths": [2.718, 3.12],
-  "smear": "../../assets/images/smears/bubble-trouble.webp"
+  "smear": "../../assets/images/smears/bubble-trouble.webp",
+  "swatches": {
+    "matte": "../../assets/images/swatches/matte/bubble-trouble.webp",
+    "satin": "../../assets/images/swatches/satin/bubble-trouble.webp",
+    "gloss": "../../assets/images/swatches/gloss/bubble-trouble.webp"
+  }
 }
