@@ -42,4 +42,14 @@
       background: color-mix(in srgb, var(--shade-base) 90%, var(--color-white));
     }
   }
+
+  &[data-tone='page'] {
+    height: max(#{px(72)}, #{rem(56)});
+    background: var(--color-page);
+    color: var(--color-ink);
+
+    @include hover {
+      background: var(--color-white);
+    }
+  }
 }

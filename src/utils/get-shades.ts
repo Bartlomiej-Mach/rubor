@@ -1,7 +1,7 @@
 import { getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import type { ImageMetadata } from 'astro';
-import type { LipsImage, Shade } from './shade';
+import type { BagShade, LipsImage, Shade } from './shade';
 
 async function getLipsImage(photo: ImageMetadata): Promise<LipsImage> {
   const { src, srcSet } = await getImage({ src: photo, width: 1920, widths: [1280, 1920, 2560] });
@@ -22,4 +22,9 @@ export async function getShades(): Promise<Shade[]> {
     })),
   );
   return shades.toSorted((first, second) => first.order - second.order);
+}
+
+export async function getBagShades(): Promise<BagShade[]> {
+  const shades = await getCollection('shades');
+  return shades.map(({ id, data: { name, base, tube } }) => ({ id, name, base, tube }));
 }

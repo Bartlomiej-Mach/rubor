@@ -14,15 +14,6 @@
   }
 }
 
-.tryOnAnchor {
-  position: absolute;
-  top: calc(3 * var(--screen));
-
-  @include motion-ok {
-    top: calc((var(--length) - #{lvh(100)}) * 0.583);
-  }
-}
-
 .stage {
   position: relative;
 

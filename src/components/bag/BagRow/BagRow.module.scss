@@ -1,0 +1,119 @@
+@use 'abstracts' as *;
+
+.row {
+  display: grid;
+  grid-template:
+    'picture name name' auto
+    'picture finish finish' 1fr
+    'picture quantity price' auto / max(#{px(140)}, #{rem(92)}) 1fr auto;
+  column-gap: rem(28);
+
+  &[data-layout='page'] {
+    grid-template:
+      'picture name quantity price' auto
+      'picture finish quantity price' 1fr
+      'picture remove quantity price' auto / max(#{px(120)}, #{rem(92)}) 1fr auto 28%;
+    column-gap: rem(32);
+    padding-block: rem(24);
+    border-top: 1px solid var(--color-line);
+
+    &:last-child {
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    @include phone {
+      grid-template:
+        'picture name price' auto
+        'picture finish finish' 1fr
+        'picture quantity remove' auto / #{rem(90)} 1fr auto;
+      column-gap: rem(18);
+      padding-block: rem(18);
+    }
+  }
+}
+
+.picture {
+  --height: max(#{px(186)}, #{rem(122)});
+
+  grid-area: picture;
+  display: grid;
+  justify-items: center;
+  height: var(--height);
+  padding-top: calc(var(--height) * 0.16);
+  overflow: clip;
+  border-radius: var(--radius-thumbnail);
+  background: var(--picture-base);
+
+  [data-layout='page'] & {
+    --height: max(#{px(160)}, #{rem(122)});
+  }
+
+  img {
+    width: auto;
+    height: calc(var(--height) * 0.84);
+  }
+}
+
+.name {
+  grid-area: name;
+}
+
+.finish {
+  grid-area: finish;
+}
+
+.weight {
+  [data-layout='drawer'] & {
+    display: none;
+  }
+}
+
+.quantity {
+  grid-area: quantity;
+  display: flex;
+  align-items: center;
+  margin-left: rem(-14);
+
+  [data-layout='page'] & {
+    align-self: center;
+    justify-self: start;
+    margin-left: 0;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+  }
+
+  span {
+    min-width: rem(20);
+    text-align: center;
+  }
+
+  button {
+    width: rem(44);
+    height: rem(44);
+
+    &:focus-visible {
+      outline-offset: rem(-6);
+    }
+  }
+}
+
+.price {
+  grid-area: price;
+  align-self: center;
+  justify-self: end;
+}
+
+.remove {
+  grid-area: remove;
+  justify-self: start;
+  height: rem(44);
+
+  [data-layout='drawer'] & {
+    display: none;
+  }
+
+  @include hover {
+    text-decoration: underline;
+    text-underline-offset: rem(4);
+  }
+}

@@ -1,0 +1,79 @@
+@use 'abstracts' as *;
+
+.thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: svh(100);
+  padding: max(#{px(145)}, #{rem(88)}) var(--page-margin) var(--page-margin);
+  background: var(--shade-base);
+  color: var(--shade-paper);
+
+  @include phone {
+    align-items: stretch;
+  }
+}
+
+.title {
+  font: 400 #{px(217)} / 0.988 var(--font-heading);
+  text-transform: uppercase;
+
+  span {
+    display: block;
+  }
+
+  @include phone {
+    font-size: calc((100vw - 2 * var(--page-margin)) / 4.42);
+  }
+}
+
+.text {
+  max-width: 48em;
+  margin-block: px(40) px(52);
+
+  @include phone {
+    margin-block: rem(18) rem(16);
+    font-size: var(--text-body-s);
+  }
+}
+
+.tube {
+  display: none;
+
+  @include phone {
+    display: block;
+    flex: 1 1 rem(200);
+    width: 100%;
+    height: 0;
+    min-height: rem(140);
+    object-position: top;
+    object-fit: contain;
+  }
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: rem(40);
+
+  @include phone {
+    flex-direction: column;
+    align-items: stretch;
+    gap: rem(8);
+    text-align: center;
+  }
+}
+
+.back {
+  padding-block: rem(12);
+  text-decoration: none;
+
+  @include phone {
+    order: 3;
+  }
+
+  @include hover {
+    text-decoration: underline;
+    text-underline-offset: rem(4);
+  }
+}

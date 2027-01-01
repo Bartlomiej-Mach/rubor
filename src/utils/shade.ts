@@ -11,6 +11,8 @@ export type Shade = Omit<CollectionEntry<'shades'>['data'], 'lips'> & {
   lips: Record<Finish, LipsImage>;
 };
 
+export type BagShade = Pick<Shade, 'id' | 'name' | 'base' | 'tube'>;
+
 export const getShadeVariables = ({ base, paper, ink, smallText }: Shade) => ({
   '--shade-base': base,
   '--shade-paper': paper,

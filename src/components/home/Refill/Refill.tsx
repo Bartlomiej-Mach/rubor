@@ -87,7 +87,9 @@ export default function Refill({ shades }: Props) {
         style={getShadeVariables(refill) as CSSProperties}
         data-shown={isClickedIn}
       >
-        <ButtonLink href="/#shades">Pick your next shade</ButtonLink>
+        <ButtonLink tone="shade" href="/#shades">
+          Pick your next shade
+        </ButtonLink>
       </div>
     </section>
   );

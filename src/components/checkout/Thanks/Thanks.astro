@@ -1,0 +1,38 @@
+---
+import ButtonLink from '~/components/ui/ButtonLink/ButtonLink';
+import { site, sourceUrl } from '~/config/site';
+import type { Shade } from '~/utils/shade';
+import styles from './Thanks.module.scss';
+
+interface Props {
+  shade: Shade;
+}
+
+const { tube } = Astro.props.shade;
+---
+
+<section class={styles.thanks}>
+  <h1 class={styles.title}>
+    <span>Thanks.</span>
+    <span>Nothing is</span>
+    <span>on its way.</span>
+  </h1>
+  <p class:list={[styles.text, 'text-body-m']}>
+    {site.name.toUpperCase()} is a concept project, so there is no payment, no parcel and no
+    lipstick. The bag worked, though.
+  </p>
+  <img class={styles.tube} src={tube.src} width={tube.width} height={tube.height} alt="" />
+  <div class={styles.links}>
+    <ButtonLink tone="shade" href={sourceUrl}>
+      See the code on GitHub
+    </ButtonLink>
+    <a class:list={[styles.back, 'text-label']} href="/#shades">
+      Back to the shades
+    </a>
+  </div>
+</section>
+
+<script>
+  import { emptyBag } from '~/stores/bag';
+  emptyBag();
+</script>

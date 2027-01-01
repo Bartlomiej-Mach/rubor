@@ -1,0 +1,57 @@
+@use 'abstracts' as *;
+
+.bag {
+  display: grid;
+  align-items: start;
+  min-height: svh(100);
+  padding: max(#{px(165)}, #{rem(128)}) var(--page-margin) max(#{px(80)}, #{rem(40)});
+
+  @include phone {
+    align-items: stretch;
+    padding-block: rem(84) 0;
+  }
+}
+
+.title {
+  text-wrap: balance;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1132fr 570fr;
+  align-items: start;
+  gap: fluid(20, 122);
+
+  .title {
+    margin-bottom: rem(20);
+  }
+
+  @include tablet {
+    grid-template-columns: 100%;
+  }
+
+  @include phone {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: rem(12);
+
+  a {
+    margin-top: rem(16);
+  }
+
+  @include phone {
+    align-content: start;
+    justify-items: stretch;
+
+    .title {
+      max-width: rem(240);
+    }
+  }
+}

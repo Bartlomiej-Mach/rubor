@@ -1,0 +1,68 @@
+@use 'abstracts' as *;
+
+.summary {
+  padding: max(#{px(36)}, #{rem(24)});
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+
+  @include phone {
+    position: sticky;
+    bottom: 0;
+    margin: auto calc(-1 * var(--page-margin)) 0;
+    padding: rem(16) var(--page-margin) rem(20);
+    border-top: 1px solid var(--color-line);
+    border-radius: 0;
+  }
+}
+
+.costs {
+  display: grid;
+  gap: rem(12);
+  padding-bottom: rem(20);
+  border-bottom: 1px solid var(--color-line);
+
+  @include phone {
+    display: none;
+  }
+}
+
+.cost {
+  display: flex;
+  justify-content: space-between;
+
+  dd {
+    font-weight: 600;
+  }
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: rem(16) rem(20);
+
+  @include phone {
+    margin-block: 0 rem(14);
+  }
+}
+
+.delivery {
+  display: none;
+
+  @include phone {
+    display: inline;
+  }
+}
+
+.sum {
+  font: 400 #{fluid(38, 54)} / 1.1 var(--font-heading);
+}
+
+.note {
+  margin-top: rem(20);
+  text-align: center;
+
+  @include phone {
+    margin-top: rem(14);
+  }
+}

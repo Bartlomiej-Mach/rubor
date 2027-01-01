@@ -21,6 +21,7 @@ const shades = defineCollection({
       wordWidths: z.tuple([z.number().positive(), z.number().positive()]),
       smear: image(),
       bullet: image(),
+      tube: image(),
       swatches: finishImages(image),
       lips: finishImages(image),
     }),

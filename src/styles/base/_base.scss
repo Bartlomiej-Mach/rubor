@@ -7,6 +7,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+html:has(dialog:modal) {
+  overflow: hidden;
+  background: var(--color-ink);
+  scrollbar-gutter: stable;
+}
+
 main {
   overflow: clip;
 }

@@ -2,7 +2,7 @@
 import styles from './Curtain.module.scss';
 ---
 
-<div class={styles.curtain} data-curtain-sheet></div>
+<div class={styles.curtain} popover="manual" data-curtain-sheet></div>
 <script is:inline>
   if (sessionStorage.curtain) {
     document.documentElement.style.setProperty('--curtain', sessionStorage.curtain);

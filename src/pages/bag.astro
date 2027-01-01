@@ -1,0 +1,14 @@
+---
+import Bag from '~/components/bag/Bag/Bag';
+import { site } from '~/config/site';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { $shadeId } from '~/stores/shade';
+import { getBagShades, getShades } from '~/utils/get-shades';
+
+const shade = (await getShades()).find(({ id }) => id === $shadeId.get())!;
+const bagShades = await getBagShades();
+---
+
+<BaseLayout page="bag" title={`Bag | ${site.name}`} description={site.description} shade={shade}>
+  <Bag client:load shades={bagShades} />
+</BaseLayout>

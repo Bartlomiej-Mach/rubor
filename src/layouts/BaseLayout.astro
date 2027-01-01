@@ -6,6 +6,7 @@ import Seo from '~/components/layout/Seo/Seo.astro';
 import SiteFooter from '~/components/layout/SiteFooter/SiteFooter.astro';
 import SiteHeader from '~/components/layout/SiteHeader/SiteHeader';
 import type { Page } from '~/config/site';
+import { getBagShades } from '~/utils/get-shades';
 import { getShadeVariables, type Shade } from '~/utils/shade';
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
 }
 
 const { page, title, description, shade } = Astro.props;
+const bagShades = await getBagShades();
 ---
 
 <!doctype html>
@@ -34,7 +36,7 @@ const { page, title, description, shade } = Astro.props;
       Skip to content
     </a>
     <div data-layout={page}>
-      <SiteHeader client:load page={page} />
+      <SiteHeader client:load page={page} shades={bagShades} />
       <main id="main" tabindex="-1">
         <slot />
       </main>

@@ -21,7 +21,6 @@ export default function Opening({ shades, children }: Props) {
 
   return (
     <div ref={track} className={styles.track}>
-      <div id="try-on" className={styles.tryOnAnchor} />
       <div ref={stage} className={styles.stage}>
         <Start shades={shades} />
         <Swipe shades={shades} />

@@ -32,6 +32,7 @@ function reveal(sheet: HTMLElement) {
     .timeline({
       onComplete: () => {
         delete root.dataset.curtain;
+        sheet.hidePopover();
         gsap.set(sheet, { clearProps: 'all' });
       },
     })
@@ -46,10 +47,11 @@ function reveal(sheet: HTMLElement) {
 
 function cover(sheet: HTMLElement, link: HTMLAnchorElement) {
   const color = getComputedStyle(link).getPropertyValue('--shade-base');
-  const origin = document.querySelector('[data-shade-source]') ?? link;
+  const origin = link.closest('dialog') ?? document.querySelector('[data-shade-source]') ?? link;
 
   root.style.setProperty('--curtain', color);
   root.dataset.curtain = '';
+  sheet.showPopover();
   gsap.from(sheet, { opacity: 0, duration: 0.2 });
   gsap.fromTo(
     sheet,
@@ -72,7 +74,14 @@ export function connectCurtain(sheet: HTMLElement) {
   document.addEventListener('click', (event) => {
     const link = (event.target as Element).closest('a');
     const opensElsewhere = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
-    if (!link || opensElsewhere || !leavesPage(link) || prefersReducedMotion()) return;
+    if (
+      event.defaultPrevented ||
+      !link ||
+      opensElsewhere ||
+      !leavesPage(link) ||
+      prefersReducedMotion()
+    )
+      return;
     event.preventDefault();
     if (!('curtain' in root.dataset)) cover(sheet, link);
   });

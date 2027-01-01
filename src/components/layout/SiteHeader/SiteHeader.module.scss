@@ -53,6 +53,16 @@
     background: var(--color-page);
   }
 
+  &[data-page='bag'],
+  &[data-page='checkout'] {
+    position: absolute;
+  }
+
+  &[data-page='bag'],
+  &[data-page='bag'] .logo {
+    color: var(--color-ink);
+  }
+
   &[data-page='product'] {
     position: sticky;
     inset: 0 auto auto;
@@ -61,8 +71,7 @@
     color: var(--color-ink);
     pointer-events: none;
 
-    a,
-    button {
+    a {
       pointer-events: auto;
     }
 
@@ -89,10 +98,7 @@
   color: var(--shade-paper);
 }
 
-.links {
-  display: flex;
-  gap: rem(42);
-
+.shades {
   @include phone {
     display: none;
   }
@@ -104,8 +110,7 @@
   min-height: calc(var(--text-logo) * var(--leading-logo));
   gap: rem(75);
 
-  a,
-  button {
+  a {
     @include hover {
       text-decoration: underline;
       text-underline-offset: rem(4);
