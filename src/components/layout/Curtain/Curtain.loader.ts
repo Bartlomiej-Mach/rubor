@@ -32,6 +32,7 @@ async function trackDownload(onProgress: (share: number) => void) {
 export async function waitForLipstick(counter: HTMLElement, isIntro: boolean) {
   const progress = { shown: 0 };
   let downloaded = 0;
+  let isWaiting = true;
 
   const getDuration = (shown: number) =>
     isIntro
@@ -60,11 +61,12 @@ export async function waitForLipstick(counter: HTMLElement, isIntro: boolean) {
   const stopStage = $lipstickStage.listen(update);
   void trackDownload((share) => {
     downloaded = share;
-    update();
+    if (isWaiting) update();
   });
 
   await Promise.race([untilDrawn(), longestWait()]);
   stopStage();
+  isWaiting = false;
 
   if (!isIntro && appearance.progress() === 0) {
     appearance.kill();
