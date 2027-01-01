@@ -28,14 +28,18 @@
 }
 
 .logo {
-  display: none;
+  --rise-start: 0ms;
+  --rise-duration: 700ms;
 
-  :global([data-curtain='intro']) & {
-    position: absolute;
-    inset: 0 0 auto;
-    display: grid;
-    place-items: center;
-    height: svh(100);
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  place-items: center;
+  height: svh(100);
+
+  :global([data-curtain='covering']) & {
+    --rise-start: 150ms;
+    --rise-duration: 500ms;
   }
 
   svg {
@@ -44,11 +48,14 @@
   }
 
   path {
-    animation: rise 700ms var(--ease-rise) backwards;
+    :global([data-curtain='intro']) &,
+    :global([data-curtain='covering']) & {
+      animation: rise var(--rise-duration) var(--ease-rise) var(--rise-delay) backwards;
+    }
 
-    @for $letter from 2 through 5 {
+    @for $letter from 1 through 5 {
       &:nth-child(#{$letter}) {
-        animation-delay: #{($letter - 1) * 60}ms;
+        --rise-delay: calc(var(--rise-start) + #{($letter - 1) * 60}ms);
       }
     }
   }

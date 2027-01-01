@@ -1,12 +1,13 @@
 import gsap from 'gsap';
 import { prefersReducedMotion } from '~/scripts/motion';
 import { $isCurtainClosed } from '~/stores/curtain';
-import { hideLogo, untilLogoRises } from './Curtain.intro';
 import { waitForLipstick } from './Curtain.loader';
+import { getLetters, untilLogoRises } from './Curtain.logo';
 
 const OPEN = 'inset(0px 0px 0px 0px)';
 const LIFTED = 'inset(0px 0px 100% 0px)';
 const COVER = { duration: 0.6, ease: 'power3.inOut' };
+const HIDE_LOGO = { y: -480, duration: 0.4, stagger: 0.03, ease: 'power3.in' };
 const REVEAL = { duration: 0.8, ease: 'power3.inOut' };
 
 const root = document.documentElement;
@@ -30,7 +31,8 @@ async function waitForPage() {
   await nextFrame();
 }
 
-function reveal(sheet: HTMLElement) {
+function reveal(sheet: HTMLElement, logo: HTMLElement) {
+  const letters = getLetters(logo);
   const area = document.querySelector('[data-shade-area]');
   root.dataset.curtain = 'opening';
 
@@ -39,13 +41,15 @@ function reveal(sheet: HTMLElement) {
       onComplete: () => {
         delete root.dataset.curtain;
         sheet.hidePopover();
-        gsap.set(sheet, { clearProps: 'all' });
+        gsap.set([sheet, letters], { clearProps: 'all' });
       },
     })
+    .to(letters, HIDE_LOGO)
     .fromTo(
       sheet,
       { clipPath: OPEN },
       { clipPath: area ? getInset(sheet, area) : LIFTED, ...REVEAL },
+      '-=0.2',
     )
     .call(() => $isCurtainClosed.set(false), undefined, '-=0.3')
     .to(sheet, { opacity: 0, duration: 0.25 });
@@ -62,12 +66,13 @@ const passColors = ({ color, paper }: ReturnType<typeof getColors>) => {
   sessionStorage.curtain = `${color} ${paper}`;
 };
 
-function cover(sheet: HTMLElement, link: HTMLAnchorElement) {
+function cover(sheet: HTMLElement, logo: HTMLElement, link: HTMLAnchorElement) {
   const colors = getColors(link);
   const origin = link.closest('dialog') ?? document.querySelector('[data-shade-source]') ?? link;
 
   root.style.setProperty('--curtain', colors.color);
-  root.dataset.curtain = '';
+  root.style.setProperty('--curtain-text', colors.paper);
+  root.dataset.curtain = 'covering';
   sheet.showPopover();
   gsap.from(sheet, { opacity: 0, duration: 0.2 });
   gsap.fromTo(
@@ -76,7 +81,8 @@ function cover(sheet: HTMLElement, link: HTMLAnchorElement) {
     {
       clipPath: OPEN,
       ...COVER,
-      onComplete: () => {
+      onComplete: async () => {
+        await untilLogoRises(logo);
         passColors(colors);
         window.location.assign(link.href);
       },
@@ -104,7 +110,7 @@ export function connectCurtain(sheet: HTMLElement, counter: HTMLElement, logo: H
       return;
     }
     event.preventDefault();
-    if (!('curtain' in root.dataset)) cover(sheet, link);
+    if (!('curtain' in root.dataset)) cover(sheet, logo, link);
   });
 
   window.addEventListener('pageshow', async ({ persisted }) => {
@@ -112,10 +118,7 @@ export function connectCurtain(sheet: HTMLElement, counter: HTMLElement, logo: H
     const isIntro = root.dataset.curtain === 'intro';
     if (!persisted) await waitForPage();
     if (!persisted && opensOnLipstick()) await waitForLipstick(counter, isIntro);
-    if (isIntro) {
-      await untilLogoRises(logo);
-      await hideLogo(logo);
-    }
-    reveal(sheet);
+    await untilLogoRises(logo);
+    reveal(sheet, logo);
   });
 }
