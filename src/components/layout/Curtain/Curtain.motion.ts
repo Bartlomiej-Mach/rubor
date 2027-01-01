@@ -109,9 +109,10 @@ export function connectCurtain(sheet: HTMLElement, counter: HTMLElement, logo: H
 
   window.addEventListener('pageshow', async ({ persisted }) => {
     if (!('curtain' in root.dataset)) return;
+    const isIntro = root.dataset.curtain === 'intro';
     if (!persisted) await waitForPage();
-    if (!persisted && opensOnLipstick()) await waitForLipstick(counter);
-    if (root.dataset.curtain === 'intro') {
+    if (!persisted && opensOnLipstick()) await waitForLipstick(counter, isIntro);
+    if (isIntro) {
       await untilLogoRises(logo);
       await hideLogo(logo);
     }
