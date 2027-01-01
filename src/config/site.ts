@@ -1,10 +1,11 @@
 export const site = {
   name: 'Rubor',
   headline: 'Eight shades. No small talk.',
+  searchTitle: 'Refillable lipstick in eight shades',
   description:
-    'Rubor makes one refillable lipstick in eight shades. The colour on the tube is the colour on your lips.',
+    'Rubor is a refillable lipstick in eight shades and three finishes. The colour on the tube is the colour on your lips.',
   productDescription:
-    'One refillable lipstick in eight shades and three finishes. €24, refills €14. The case is for keeps.',
+    'Choose from eight shades in matte, satin or gloss. One refillable lipstick for €24, refills for €14, and a case made to keep.',
   imageAlt: 'The Rubor logo next to an open red lipstick',
 } as const;
 
