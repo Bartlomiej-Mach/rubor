@@ -1,23 +1,13 @@
 @use 'abstracts' as *;
 
-.layer {
-  position: absolute;
-  inset: 0;
+.name {
   display: flex;
   flex-direction: column;
+  height: 100%;
   padding: max(#{rem(88)}, #{px(117)}) var(--page-margin) 0;
-  background: var(--shade-base);
   color: var(--shade-paper);
   font: 400 calc(#{px(853)} / var(--widest-word)) / 0.95 var(--font-heading);
   text-transform: uppercase;
-
-  &[data-pouring='true'] {
-    animation: pour var(--duration-pour) var(--ease-pour) backwards;
-
-    .letter {
-      animation: rise 600ms var(--ease-rise) calc(250ms + var(--letter) * 40ms) backwards;
-    }
-  }
 }
 
 .word {
@@ -40,19 +30,9 @@
   }
 }
 
-@keyframes pour {
-  from {
-    clip-path: circle(0 at var(--pour-x) var(--pour-y));
-  }
-
-  to {
-    clip-path: circle(
-      hypot(
-          max(var(--pour-x), 100vw - var(--pour-x)),
-          max(var(--pour-y), var(--screen) - var(--pour-y))
-        )
-        at var(--pour-x) var(--pour-y)
-    );
+.letter {
+  [data-pouring='true'] & {
+    animation: rise 600ms var(--ease-rise) calc(250ms + var(--letter) * 40ms) backwards;
   }
 }
 

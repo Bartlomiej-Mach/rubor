@@ -1,0 +1,34 @@
+---
+import Product from '~/components/product/Product/Product';
+import ProductCanvas from '~/components/three/ProductCanvas/ProductCanvas';
+import { site } from '~/config/site';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { $shadeId } from '~/stores/shade';
+import { getShades } from '~/utils/get-shades';
+import { getShadeVariables } from '~/utils/shade';
+
+const shades = await getShades();
+const shade = shades.find(({ id }) => id === $shadeId.get())!;
+const palettes = Object.fromEntries(shades.map((entry) => [entry.id, getShadeVariables(entry)]));
+---
+
+<BaseLayout
+  page="product"
+  title={`The lipstick | ${site.name}`}
+  description={site.description}
+  shade={shade}
+>
+  <script is:inline define:vars={{ palettes, defaultId: shade.id }}>
+    const root = document.documentElement;
+    const shadeId = new URLSearchParams(location.search).get('shade');
+    if (shadeId in palettes && shadeId !== defaultId) {
+      root.dataset.pendingShade = shadeId;
+      Object.entries(palettes[shadeId]).forEach(([name, value]) =>
+        root.style.setProperty(name, value),
+      );
+    }
+  </script>
+  <Product client:load shades={shades}>
+    <ProductCanvas client:only="react" shades={shades} />
+  </Product>
+</BaseLayout>

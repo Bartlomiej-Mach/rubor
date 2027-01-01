@@ -1,18 +1,21 @@
 ---
 import '~/styles/main.scss';
 import { Font } from 'astro:assets';
+import Curtain from '~/components/layout/Curtain/Curtain.astro';
 import Seo from '~/components/layout/Seo/Seo.astro';
 import SiteFooter from '~/components/layout/SiteFooter/SiteFooter.astro';
 import SiteHeader from '~/components/layout/SiteHeader/SiteHeader';
+import type { Page } from '~/config/site';
 import { getShadeVariables, type Shade } from '~/utils/shade';
 
 interface Props {
+  page: Page;
   title: string;
   description: string;
   shade: Shade;
 }
 
-const { title, description, shade } = Astro.props;
+const { page, title, description, shade } = Astro.props;
 ---
 
 <!doctype html>
@@ -26,13 +29,16 @@ const { title, description, shade } = Astro.props;
     <Seo title={title} description={description} />
   </head>
   <body>
+    <Curtain />
     <a class="visually-hidden" href="#main">
       Skip to content
     </a>
-    <SiteHeader client:load />
-    <main id="main" tabindex="-1">
-      <slot />
-    </main>
+    <div data-layout={page}>
+      <SiteHeader client:load page={page} />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+    </div>
     <SiteFooter />
     <script>
       import { initViewport } from '~/scripts/viewport';

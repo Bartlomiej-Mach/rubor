@@ -1,4 +1,4 @@
-import type { AnimationEvent, CSSProperties } from 'react';
+import type { AnimationEvent, CSSProperties, ReactNode } from 'react';
 import type { Point } from '~/hooks/useShadeLayers';
 import { getShadeVariables, type Shade } from '~/utils/shade';
 import styles from './ShadeLayer.module.scss';
@@ -7,14 +7,14 @@ interface Props {
   shade: Shade;
   origin: Point | null;
   onSettle: () => void;
+  children: ReactNode;
 }
 
 const getPourVariables = ({ x, y }: Point) => ({ '--pour-x': `${x}px`, '--pour-y': `${y}px` });
 
-export default function ShadeLayer({ shade, origin, onSettle }: Props) {
+export default function ShadeLayer({ shade, origin, onSettle, children }: Props) {
   const variables = {
     ...getShadeVariables(shade),
-    '--widest-word': Math.max(...shade.wordWidths),
     ...(origin && getPourVariables(origin)),
   } as CSSProperties;
 
@@ -29,23 +29,7 @@ export default function ShadeLayer({ shade, origin, onSettle }: Props) {
       data-pouring={origin !== null}
       onAnimationEnd={handleAnimationEnd}
     >
-      {shade.name.split(' ').map((word, position) => (
-        <span
-          key={word}
-          className={styles.word}
-          style={{ '--word-width': shade.wordWidths[position] } as CSSProperties}
-        >
-          {[...word].map((letter, index) => (
-            <span
-              key={index}
-              className={styles.letter}
-              style={{ '--letter': index } as CSSProperties}
-            >
-              {letter}
-            </span>
-          ))}
-        </span>
-      ))}
+      {children}
     </div>
   );
 }

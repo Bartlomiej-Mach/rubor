@@ -15,3 +15,17 @@ main {
   outline: #{rem(2)} solid currentcolor;
   outline-offset: #{rem(4)};
 }
+
+[data-layout='product'] {
+  display: grid;
+  grid-template-columns: 100%;
+
+  header,
+  main {
+    grid-area: 1 / 1;
+  }
+
+  header {
+    align-self: start;
+  }
+}

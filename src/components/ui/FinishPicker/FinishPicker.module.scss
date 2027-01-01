@@ -1,11 +1,26 @@
 @use 'abstracts' as *;
 
+@mixin grid {
+  @include phone {
+    @content;
+  }
+
+  [data-layout='grid'] & {
+    @content;
+  }
+}
+
 .picker {
   display: grid;
   gap: px(20);
   border: 0;
 
   @include phone {
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(10);
+  }
+
+  &[data-layout='grid'] {
     grid-template-columns: repeat(3, 1fr);
     gap: rem(10);
   }
@@ -39,11 +54,12 @@
     outline-offset: rem(4);
   }
 
-  @include phone {
+  @include grid {
     grid-template-columns: 1fr;
     align-content: center;
     justify-items: center;
-    height: rem(84);
+    row-gap: px(12);
+    height: max(#{px(150)}, #{rem(84)});
     padding-inline: rem(8);
   }
 }
@@ -62,7 +78,7 @@
     background: currentcolor;
   }
 
-  @include phone {
+  @include grid {
     position: absolute;
     opacity: 0;
   }
@@ -81,14 +97,14 @@
   font: 400 var(--text-heading-card) / var(--leading-heading-card) var(--font-heading);
   text-transform: uppercase;
 
-  @include phone {
+  @include grid {
     font: 600 var(--text-label) / var(--leading-label) var(--font-body);
     text-transform: none;
   }
 }
 
 .description {
-  @include phone {
+  @include grid {
     display: none;
   }
 }

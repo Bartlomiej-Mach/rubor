@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import styles from './Button.module.scss';
 
 interface Props {
-  tone: 'shade' | 'ink';
+  tone: 'shade' | 'ink' | 'base';
   onClick: () => void;
   children: ReactNode;
 }

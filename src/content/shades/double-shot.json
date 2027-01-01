@@ -1,5 +1,6 @@
 {
   "name": "Double Shot",
+  "description": "Brown with no milk. One coat, strong and dark, good until the last train.",
   "order": 8,
   "base": "#5B2A20",
   "paper": "#F8E2D6",

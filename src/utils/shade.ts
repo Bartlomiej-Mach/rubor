@@ -21,4 +21,6 @@ export const getShadeVariables = ({ base, paper, ink, smallText }: Shade) => ({
 export const getRefillShade = (shades: Shade[], shadeId: string) =>
   shades.find(({ id }) => id === (shadeId === 'late-plum' ? 'loud-cherry' : 'late-plum'))!;
 
+export const getProductUrl = (shadeId: string) => `/lipstick?shade=${shadeId}`;
+
 export const formatShadeNumber = (order: number) => `No. ${String(order).padStart(2, '0')}`;

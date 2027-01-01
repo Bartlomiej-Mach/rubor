@@ -1,0 +1,49 @@
+@use 'abstracts' as *;
+
+.views {
+  --bar-height: #{rem(104)};
+
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: rem(32);
+  width: fit-content;
+  height: var(--bar-height);
+  margin-top: calc(-1 * var(--bar-height));
+  padding: rem(20) var(--page-margin);
+  color: var(--shade-small-text);
+  transition: color var(--duration-fast);
+
+  &[data-view='lips'] {
+    color: var(--color-page);
+  }
+
+  @include tablet {
+    justify-content: space-between;
+    width: auto;
+  }
+
+  @include phone {
+    position: absolute;
+    inset: auto 0 rem(24);
+    height: auto;
+    margin: 0;
+    padding-block: rem(10);
+  }
+
+  a {
+    padding-block: rem(8) rem(5);
+    border-bottom: rem(2) solid transparent;
+    text-decoration: none;
+
+    &[aria-current='true'] {
+      border-color: currentcolor;
+    }
+
+    @include hover {
+      border-color: currentcolor;
+    }
+  }
+}

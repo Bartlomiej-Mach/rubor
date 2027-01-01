@@ -12,6 +12,7 @@ const shades = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      description: z.string(),
       order: z.number().int().positive(),
       base: hexColor,
       paper: hexColor,

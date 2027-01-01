@@ -1,5 +1,6 @@
 {
   "name": "Slow Brick",
+  "description": "A burnt red that takes its time. One coat in the morning, still there when the lights go down.",
   "order": 5,
   "base": "#A8432B",
   "paper": "#FFE6DA",

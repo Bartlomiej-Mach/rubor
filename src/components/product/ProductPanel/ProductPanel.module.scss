@@ -1,0 +1,122 @@
+@use 'abstracts' as *;
+
+.panel {
+  --column: max(#{px(540)}, #{rem(300)});
+
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: svh(100);
+  padding: rem(18) var(--page-margin) 0 max(#{px(80)}, #{rem(32)});
+  background: var(--color-page);
+
+  @include phone {
+    --column: 100%;
+
+    position: relative;
+    z-index: 1;
+    align-items: stretch;
+    height: auto;
+    padding: rem(18) var(--page-margin) rem(20);
+    border-radius: rem(24) rem(24) 0 0;
+  }
+
+  :global([data-pending-shade]) & {
+    visibility: hidden;
+  }
+}
+
+.kind {
+  @include phone {
+    display: none;
+  }
+}
+
+.name {
+  margin-bottom: px(10);
+  font: 400 min(#{px(177)}, 11.6vw) / 0.965 var(--font-heading);
+  text-transform: uppercase;
+
+  span {
+    display: block;
+  }
+
+  @media (max-height: 740px) {
+    font-size: px(148);
+  }
+
+  @include phone {
+    margin-bottom: rem(4);
+    font-size: min(#{rem(72)}, (100vw - 2 * var(--page-margin)) / (var(--name-width) + 0.25));
+    line-height: #{rem(79)};
+    white-space: nowrap;
+
+    span {
+      display: inline;
+    }
+  }
+}
+
+.description {
+  max-width: rem(560);
+  text-wrap: pretty;
+
+  @include tablet {
+    min-height: 3lh;
+  }
+
+  @include phone {
+    font-size: var(--text-body-s);
+    line-height: 1.45;
+  }
+}
+
+.options {
+  display: grid;
+  gap: px(42);
+  width: var(--column);
+  margin-block: px(38) px(48);
+
+  @include phone {
+    gap: rem(20);
+    margin-block: rem(14) rem(8);
+  }
+}
+
+.buy {
+  width: var(--column);
+
+  @include phone {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+    width: auto;
+    margin-inline: calc(-1 * var(--page-margin));
+    padding: rem(12) var(--page-margin);
+    background: var(--color-page);
+
+    @media (max-height: 740px) {
+      border-top: 1px solid var(--color-line);
+    }
+  }
+}
+
+.note {
+  margin-top: px(20);
+
+  @include phone {
+    margin-top: 0;
+    text-align: center;
+  }
+}
+
+.weight {
+  display: none;
+
+  @include phone {
+    display: inline;
+  }
+}

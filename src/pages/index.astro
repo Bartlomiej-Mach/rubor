@@ -11,7 +11,12 @@ const shades = await getShades();
 const shade = shades.find(({ id }) => id === $shadeId.get())!;
 ---
 
-<BaseLayout title={`${site.name} | ${site.headline}`} description={site.description} shade={shade}>
+<BaseLayout
+  page="home"
+  title={`${site.name} | ${site.headline}`}
+  description={site.description}
+  shade={shade}
+>
   <Opening client:load shades={shades}>
     <LipstickCanvas client:only="react" shades={shades} />
   </Opening>

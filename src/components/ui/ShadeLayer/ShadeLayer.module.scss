@@ -1,0 +1,27 @@
+@use 'abstracts' as *;
+
+.layer {
+  position: absolute;
+  inset: 0;
+  background: var(--shade-base);
+
+  &[data-pouring='true'] {
+    animation: pour var(--duration-pour) var(--ease-pour) backwards;
+  }
+}
+
+@keyframes pour {
+  from {
+    clip-path: circle(0 at var(--pour-x) var(--pour-y));
+  }
+
+  to {
+    clip-path: circle(
+      hypot(
+          max(var(--pour-x), 100vw - var(--pour-x)),
+          max(var(--pour-y), var(--screen) - var(--pour-y))
+        )
+        at var(--pour-x) var(--pour-y)
+    );
+  }
+}

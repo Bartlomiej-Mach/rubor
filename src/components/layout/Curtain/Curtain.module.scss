@@ -1,0 +1,14 @@
+@use 'abstracts' as *;
+
+.curtain {
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: var(--screen);
+  background: var(--curtain);
+  visibility: hidden;
+
+  :global([data-curtain]) & {
+    visibility: visible;
+  }
+}

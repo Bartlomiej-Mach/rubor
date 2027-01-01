@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { lipstickPrice } from '~/config/site';
 import { formatPrice } from '~/utils/format';
-import { getShadeVariables, type Shade } from '~/utils/shade';
+import { getProductUrl, getShadeVariables, type Shade } from '~/utils/shade';
 import styles from './ShadeRow.module.scss';
 
 interface Props {
@@ -22,7 +22,7 @@ export default function ShadeRow({ shade, isActive, onActivate }: Props) {
       onPointerEnter={({ pointerType }) => pointerType === 'mouse' && onActivate()}
       onFocus={onActivate}
     >
-      <a className={styles.link} href={`/shades/${id}`}>
+      <a className={styles.link} href={getProductUrl(id)} onClick={onActivate}>
         <span className={`${styles.number} text-label`} aria-hidden="true">
           {String(order).padStart(2, '0')}
         </span>

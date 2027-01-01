@@ -8,6 +8,7 @@ import {
 } from 'three';
 import { PHONE_WIDTH } from '~/config/breakpoints';
 import { prefersReducedMotion } from '~/scripts/motion';
+import { $isCurtainClosed } from '~/stores/curtain';
 import type { SmearBox, SwipePose } from '~/stores/swipe';
 
 export interface Size {
@@ -51,7 +52,14 @@ function getRest({ width, height }: Size, unit: number, cameraY: number) {
 
 export function enter(lipstick: Object3D, onUpdate: () => void) {
   if (prefersReducedMotion()) return;
-  gsap.from(lipstick.position, { y: -8, duration: 1.2, ease: 'expo.out', onUpdate });
+  const entrance = gsap.from(lipstick.position, {
+    y: -8,
+    duration: 1.2,
+    ease: 'expo.out',
+    paused: true,
+    onUpdate,
+  });
+  $isCurtainClosed.subscribe((isClosed) => entrance.paused(isClosed));
 }
 
 export function levitate(drift: Rig['drift'], onUpdate: () => void) {

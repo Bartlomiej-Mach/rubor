@@ -1,17 +1,23 @@
 import { useStore } from '@nanostores/react';
 import { useEffect, useRef } from 'react';
-import { site } from '~/config/site';
+import { site, type Page } from '~/config/site';
 import { $bagCount } from '~/stores/bag';
 import { $filmCircle, type Circle } from '~/stores/film';
+import { $productView } from '~/stores/product';
 import { $isTryOnShown, $refillEdges } from '~/stores/refill';
 import { $isPageCovered } from '~/stores/swipe';
 import { $isWallUnderHeader, $wallTop } from '~/stores/wall';
 import styles from './SiteHeader.module.scss';
 
-export default function SiteHeader() {
+interface Props {
+  page: Page;
+}
+
+export default function SiteHeader({ page }: Props) {
   const isPageCovered = useStore($isPageCovered);
   const isTryOnShown = useStore($isTryOnShown);
   const isWallUnderHeader = useStore($isWallUnderHeader);
+  const productView = useStore($productView);
   const bagCount = useStore($bagCount);
 
   const header = useRef<HTMLElement>(null);
@@ -46,6 +52,8 @@ export default function SiteHeader() {
     <header
       ref={header}
       className={styles.header}
+      data-page={page}
+      data-view={productView}
       data-on-page={isPageCovered}
       data-on-try-on={isTryOnShown}
       data-above-wall={isWallUnderHeader}

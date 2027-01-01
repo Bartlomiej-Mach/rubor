@@ -1,7 +1,8 @@
 import { useStore } from '@nanostores/react';
 import { useRef, useState } from 'react';
-import ShadeLayer from '~/components/home/ShadeLayer/ShadeLayer';
+import ShadeName from '~/components/home/ShadeName/ShadeName';
 import Button from '~/components/ui/Button/Button';
+import ShadeLayer from '~/components/ui/ShadeLayer/ShadeLayer';
 import ShadePicker from '~/components/ui/ShadePicker/ShadePicker';
 import { lipstickPrice } from '~/config/site';
 import { useAutoplay } from '~/hooks/useAutoplay';
@@ -54,7 +55,9 @@ export default function Start({ shades }: Props) {
       <h1 className="visually-hidden">{shade.name}</h1>
       <div aria-hidden="true">
         {layers.map(({ key, ...layer }) => (
-          <ShadeLayer key={key} {...layer} onSettle={() => settle(key)} />
+          <ShadeLayer key={key} {...layer} onSettle={() => settle(key)}>
+            <ShadeName shade={layer.shade} />
+          </ShadeLayer>
         ))}
       </div>
       <div

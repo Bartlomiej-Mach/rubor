@@ -1,7 +1,7 @@
 import { useStore } from '@nanostores/react';
 import { useState } from 'react';
-import FinishPicker from '~/components/home/FinishPicker/FinishPicker';
-import LipsPhoto from '~/components/home/LipsPhoto/LipsPhoto';
+import FinishPicker from '~/components/ui/FinishPicker/FinishPicker';
+import LipsPhoto from '~/components/ui/LipsPhoto/LipsPhoto';
 import Button from '~/components/ui/Button/Button';
 import ShadePicker from '~/components/ui/ShadePicker/ShadePicker';
 import { finishes, type Finish } from '~/config/finishes';
@@ -34,7 +34,7 @@ export default function TryOn({ shades }: Props) {
         <p className={`${styles.intro} text-body-m`}>
           Your camera stays off. Pick a shade and a finish, the lips on the left change at once.
         </p>
-        <FinishPicker shade={shade} selected={finish} onSelect={setFinish} />
+        <FinishPicker layout="list" shade={shade} selected={finish} onSelect={setFinish} />
         <div className={styles.order}>
           <div className={styles.shade}>
             <p className={styles.choice}>

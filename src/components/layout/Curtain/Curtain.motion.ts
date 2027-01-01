@@ -1,0 +1,85 @@
+import gsap from 'gsap';
+import { prefersReducedMotion } from '~/scripts/motion';
+import { $isCurtainClosed } from '~/stores/curtain';
+
+const OPEN = 'inset(0px 0px 0px 0px)';
+const LIFTED = 'inset(0px 0px 100% 0px)';
+const COVER = { duration: 0.6, ease: 'power3.inOut' };
+const REVEAL = { duration: 0.8, ease: 'power3.inOut' };
+
+const root = document.documentElement;
+
+const nextFrame = () => new Promise(requestAnimationFrame);
+
+function getInset(sheet: HTMLElement, element: Element) {
+  const frame = sheet.getBoundingClientRect();
+  const { left, top, right, bottom } = element.getBoundingClientRect();
+  const edge = bottom + parseFloat(getComputedStyle(element).marginBottom);
+  const sides = [top, frame.width - right, frame.height - edge, left];
+  return `inset(${sides.map((side) => `${Math.max(0, side)}px`).join(' ')})`;
+}
+
+async function waitForPage() {
+  while (document.querySelector('astro-island[ssr]:not([client="only"])')) await nextFrame();
+  await nextFrame();
+  await nextFrame();
+}
+
+function reveal(sheet: HTMLElement) {
+  const area = document.querySelector('[data-shade-area]');
+
+  gsap
+    .timeline({
+      onComplete: () => {
+        delete root.dataset.curtain;
+        gsap.set(sheet, { clearProps: 'all' });
+      },
+    })
+    .fromTo(
+      sheet,
+      { clipPath: OPEN },
+      { clipPath: area ? getInset(sheet, area) : LIFTED, ...REVEAL },
+    )
+    .call(() => $isCurtainClosed.set(false), undefined, '-=0.3')
+    .to(sheet, { opacity: 0, duration: 0.25 });
+}
+
+function cover(sheet: HTMLElement, link: HTMLAnchorElement) {
+  const color = getComputedStyle(link).getPropertyValue('--shade-base');
+  const origin = document.querySelector('[data-shade-source]') ?? link;
+
+  root.style.setProperty('--curtain', color);
+  root.dataset.curtain = '';
+  gsap.from(sheet, { opacity: 0, duration: 0.2 });
+  gsap.fromTo(
+    sheet,
+    { clipPath: getInset(sheet, origin) },
+    {
+      clipPath: OPEN,
+      ...COVER,
+      onComplete: () => {
+        sessionStorage.curtain = color;
+        window.location.assign(link.href);
+      },
+    },
+  );
+}
+
+const leavesPage = ({ origin, pathname }: HTMLAnchorElement) =>
+  origin === window.location.origin && pathname !== window.location.pathname;
+
+export function connectCurtain(sheet: HTMLElement) {
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    const opensElsewhere = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+    if (!link || opensElsewhere || !leavesPage(link) || prefersReducedMotion()) return;
+    event.preventDefault();
+    if (!('curtain' in root.dataset)) cover(sheet, link);
+  });
+
+  window.addEventListener('pageshow', async ({ persisted }) => {
+    if (!('curtain' in root.dataset)) return;
+    if (!persisted) await waitForPage();
+    reveal(sheet);
+  });
+}

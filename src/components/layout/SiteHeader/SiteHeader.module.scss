@@ -53,6 +53,33 @@
     background: var(--color-page);
   }
 
+  &[data-page='product'] {
+    position: sticky;
+    inset: 0 auto auto;
+    align-items: flex-start;
+    height: svh(100);
+    color: var(--color-ink);
+    pointer-events: none;
+
+    a,
+    button {
+      pointer-events: auto;
+    }
+
+    @include phone {
+      position: relative;
+      height: auto;
+      color: var(--shade-small-text);
+      transition-delay: 0s;
+    }
+  }
+
+  &[data-view='lips'] {
+    @include phone {
+      color: var(--color-page);
+    }
+  }
+
   a {
     text-decoration: none;
   }
@@ -73,6 +100,8 @@
 
 .nav {
   display: flex;
+  align-items: center;
+  min-height: calc(var(--text-logo) * var(--leading-logo));
   gap: rem(75);
 
   a,

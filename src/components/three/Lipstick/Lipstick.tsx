@@ -1,13 +1,12 @@
-import { useGLTF } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useLayoutEffect, useRef } from 'react';
-import type { Group, MeshPhysicalMaterial, PerspectiveCamera } from 'three';
-import modelUrl from '~/assets/models/rubor-lipstick.glb?url';
+import type { Group, PerspectiveCamera } from 'three';
+import { useLipstickModel } from '~/hooks/useLipstickModel';
 import { $refillPose } from '~/stores/refill';
 import { $shadeId } from '~/stores/shade';
 import { $smearBox, $swipePose } from '~/stores/swipe';
 import { getRefillShade, type Shade } from '~/utils/shade';
-import { changeShade, enter, levitate, place, CONTACT_Y } from './Lipstick.motion';
+import { levitate, place, CONTACT_Y } from './Lipstick.motion';
 import { closeParts, placeRefill, type Parts } from './Lipstick.refill';
 
 interface Props {
@@ -15,22 +14,13 @@ interface Props {
 }
 
 export default function Lipstick({ shades }: Props) {
-  const { scene, nodes, materials } = useGLTF(modelUrl);
+  const { scene, nodes, material } = useLipstickModel(shades);
   const invalidate = useThree((state) => state.invalidate);
   const advance = useThree((state) => state.advance);
   const contact = useRef<Group>(null);
   const float = useRef<Group>(null);
   const isRefilled = useRef(false);
   const drift = useRef({ x: 0, y: 0, tiltX: 0, tiltZ: 0 });
-
-  useLayoutEffect(() => {
-    const material = materials['Rubor Shade'] as MeshPhysicalMaterial;
-    const getBase = (shadeId: string) => shades.find(({ id }) => id === shadeId)!.base;
-
-    material.color.set(getBase($shadeId.get()));
-    if ($swipePose.get().travel === 0) enter(scene, invalidate);
-    return $shadeId.listen((shadeId) => changeShade(scene, material, getBase(shadeId), invalidate));
-  }, [scene, materials, shades, invalidate]);
 
   useLayoutEffect(() => {
     const draw = () => advance(performance.now());
@@ -64,7 +54,7 @@ export default function Lipstick({ shades }: Props) {
       const shade = isRefilled.current
         ? getRefillShade(shades, shadeId)
         : shades.find(({ id }) => id === shadeId)!;
-      (materials['Rubor Shade'] as MeshPhysicalMaterial).color.set(shade.base);
+      material.color.set(shade.base);
     }
 
     if (refill.drop > 0) {

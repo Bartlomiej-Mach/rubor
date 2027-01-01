@@ -31,4 +31,15 @@
       background: var(--shade-ink);
     }
   }
+
+  &[data-tone='base'] {
+    width: 100%;
+    height: max(#{px(72)}, #{rem(54)});
+    background: var(--shade-base);
+    color: var(--shade-small-text);
+
+    @include hover {
+      background: color-mix(in srgb, var(--shade-base) 90%, var(--color-white));
+    }
+  }
 }
