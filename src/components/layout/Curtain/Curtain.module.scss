@@ -26,3 +26,36 @@
   color: var(--curtain-text);
   opacity: 0;
 }
+
+.logo {
+  display: none;
+
+  :global([data-curtain='intro']) & {
+    position: absolute;
+    inset: 0 0 auto;
+    display: grid;
+    place-items: center;
+    height: svh(100);
+  }
+
+  svg {
+    width: min(#{rem(440)}, 56vw);
+    color: var(--curtain-text);
+  }
+
+  path {
+    animation: rise 700ms var(--ease-rise) backwards;
+
+    @for $letter from 2 through 5 {
+      &:nth-child(#{$letter}) {
+        animation-delay: #{($letter - 1) * 60}ms;
+      }
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(480px);
+  }
+}

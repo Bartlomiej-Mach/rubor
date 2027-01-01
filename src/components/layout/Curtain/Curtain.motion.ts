@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { prefersReducedMotion } from '~/scripts/motion';
 import { $isCurtainClosed } from '~/stores/curtain';
+import { hideLogo, untilLogoRises } from './Curtain.intro';
 import { waitForLipstick } from './Curtain.loader';
 
 const OPEN = 'inset(0px 0px 0px 0px)';
@@ -50,13 +51,22 @@ function reveal(sheet: HTMLElement) {
     .to(sheet, { opacity: 0, duration: 0.25 });
 }
 
-function cover(sheet: HTMLElement, link: HTMLAnchorElement) {
+function getColors(link: HTMLAnchorElement) {
   const style = getComputedStyle(link);
   const color = style.getPropertyValue('--shade-base').trim();
   const paper = style.getPropertyValue('--shade-paper').trim();
+  return { color, paper };
+}
+
+const passColors = ({ color, paper }: ReturnType<typeof getColors>) => {
+  sessionStorage.curtain = `${color} ${paper}`;
+};
+
+function cover(sheet: HTMLElement, link: HTMLAnchorElement) {
+  const colors = getColors(link);
   const origin = link.closest('dialog') ?? document.querySelector('[data-shade-source]') ?? link;
 
-  root.style.setProperty('--curtain', color);
+  root.style.setProperty('--curtain', colors.color);
   root.dataset.curtain = '';
   sheet.showPopover();
   gsap.from(sheet, { opacity: 0, duration: 0.2 });
@@ -67,7 +77,7 @@ function cover(sheet: HTMLElement, link: HTMLAnchorElement) {
       clipPath: OPEN,
       ...COVER,
       onComplete: () => {
-        sessionStorage.curtain = `${color} ${paper}`;
+        passColors(colors);
         window.location.assign(link.href);
       },
     },
@@ -77,7 +87,7 @@ function cover(sheet: HTMLElement, link: HTMLAnchorElement) {
 const leavesPage = ({ origin, pathname }: HTMLAnchorElement) =>
   origin === window.location.origin && pathname !== window.location.pathname;
 
-export function connectCurtain(sheet: HTMLElement, counter: HTMLElement) {
+export function connectCurtain(sheet: HTMLElement, counter: HTMLElement, logo: HTMLElement) {
   document.addEventListener('click', (event) => {
     const link = (event.target as Element).closest('a');
     const opensElsewhere = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
@@ -89,6 +99,10 @@ export function connectCurtain(sheet: HTMLElement, counter: HTMLElement) {
       prefersReducedMotion()
     )
       return;
+    if (root.dataset.curtain === 'opening') {
+      passColors(getColors(link));
+      return;
+    }
     event.preventDefault();
     if (!('curtain' in root.dataset)) cover(sheet, link);
   });
@@ -97,6 +111,10 @@ export function connectCurtain(sheet: HTMLElement, counter: HTMLElement) {
     if (!('curtain' in root.dataset)) return;
     if (!persisted) await waitForPage();
     if (!persisted && opensOnLipstick()) await waitForLipstick(counter);
+    if (root.dataset.curtain === 'intro') {
+      await untilLogoRises(logo);
+      await hideLogo(logo);
+    }
     reveal(sheet);
   });
 }

@@ -5,6 +5,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 const modelSize = statSync('src/assets/models/rubor-lipstick.glb').size;
 
 export default defineConfig({
+  site: 'https://rubor.netlify.app',
+  trailingSlash: 'never',
+  build: { format: 'file' },
   integrations: [react()],
   fonts: [
     {

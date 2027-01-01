@@ -1,19 +1,31 @@
 ---
-import { site } from '~/config/site';
+import { paths, site, type Page } from '~/config/site';
 
 interface Props {
+  page: Page;
   title: string;
   description: string;
 }
 
-const { title, description } = Astro.props;
+const { page, title, description } = Astro.props;
+const url = new URL(paths[page], Astro.site);
+const image = new URL('/og.png', Astro.site);
+const isPrivate = page === 'bag' || page === 'checkout';
 ---
 
 <title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+{isPrivate && <meta name="robots" content="noindex" />}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<meta name="description" content={description} />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={site.imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />

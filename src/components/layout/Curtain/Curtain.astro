@@ -1,4 +1,5 @@
 ---
+import Wordmark from '~/components/ui/Wordmark/Wordmark';
 import styles from './Curtain.module.scss';
 ---
 
@@ -14,14 +15,25 @@ import styles from './Curtain.module.scss';
   >
     0%
   </p>
+  <div class={styles.logo} data-curtain-logo>
+    <Wordmark />
+  </div>
 </div>
 <script is:inline>
+  const root = document.documentElement;
+  const isReturning = performance.getEntriesByType('navigation')[0].type === 'back_forward';
+  const hasMotion = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
   if (sessionStorage.curtain) {
     const [base, paper] = sessionStorage.curtain.split(' ');
-    document.documentElement.style.setProperty('--curtain', base);
-    document.documentElement.style.setProperty('--curtain-text', paper);
-    document.documentElement.dataset.curtain = '';
+    root.style.setProperty('--curtain', base);
+    root.style.setProperty('--curtain-text', paper);
+    root.dataset.curtain = '';
     sessionStorage.removeItem('curtain');
+  } else if (hasMotion && !isReturning) {
+    root.style.setProperty('--curtain', 'var(--shade-base)');
+    root.style.setProperty('--curtain-text', 'var(--shade-paper)');
+    root.dataset.curtain = 'intro';
   }
 </script>
 
@@ -30,5 +42,6 @@ import styles from './Curtain.module.scss';
   connectCurtain(
     document.querySelector('[data-curtain-sheet]')!,
     document.querySelector('[data-curtain-counter]')!,
+    document.querySelector('[data-curtain-logo]')!,
   );
 </script>

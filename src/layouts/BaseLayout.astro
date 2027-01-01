@@ -37,7 +37,7 @@ const hasLipstick = page === 'home' || page === 'product';
       crossorigin="anonymous"
       data-lipstick={hasLipstick}
     />
-    <Seo title={title} description={description} />
+    <Seo page={page} title={title} description={description} />
   </head>
   <body>
     <Curtain />
