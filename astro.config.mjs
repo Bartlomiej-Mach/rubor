@@ -1,5 +1,8 @@
+import { statSync } from 'node:fs';
 import react from '@astrojs/react';
 import { defineConfig, fontProviders } from 'astro/config';
+
+const modelSize = statSync('src/assets/models/rubor-lipstick.glb').size;
 
 export default defineConfig({
   integrations: [react()],
@@ -22,6 +25,7 @@ export default defineConfig({
     },
   ],
   vite: {
+    define: { 'import.meta.env.MODEL_SIZE': modelSize },
     css: { preprocessorOptions: { scss: { loadPaths: ['src/styles'] } } },
   },
 });

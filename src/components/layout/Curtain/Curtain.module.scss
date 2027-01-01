@@ -17,3 +17,12 @@
     visibility: visible;
   }
 }
+
+.counter {
+  display: flex;
+  align-items: flex-end;
+  height: svh(100);
+  padding: 0 var(--page-margin) fluid(24, 40);
+  color: var(--curtain-text);
+  opacity: 0;
+}

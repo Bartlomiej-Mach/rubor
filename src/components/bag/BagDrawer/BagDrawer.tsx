@@ -38,6 +38,7 @@ export default function BagDrawer({ shades }: Props) {
       aria-labelledby="bag-title"
       onClose={close}
       onClick={closeOnLeave}
+      data-lenis-prevent
     >
       <div className={styles.content}>
         <div className={styles.header}>

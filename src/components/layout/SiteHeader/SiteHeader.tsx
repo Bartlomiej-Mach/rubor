@@ -1,6 +1,7 @@
 import { useStore } from '@nanostores/react';
 import { useEffect, useRef, type MouseEvent } from 'react';
 import BagDrawer from '~/components/bag/BagDrawer/BagDrawer';
+import Wordmark from '~/components/ui/Wordmark/Wordmark';
 import { PHONE_WIDTH } from '~/config/breakpoints';
 import { site, type Page } from '~/config/site';
 import { $bagCount, $isBagOpen } from '~/stores/bag';
@@ -16,6 +17,8 @@ interface Props {
   page: Page;
   shades: BagShade[];
 }
+
+const opensTab = ({ ctrlKey, metaKey, shiftKey }: MouseEvent) => ctrlKey || metaKey || shiftKey;
 
 export default function SiteHeader({ page, shades }: Props) {
   const isPageCovered = useStore($isPageCovered);
@@ -52,9 +55,15 @@ export default function SiteHeader({ page, shades }: Props) {
     };
   }, []);
 
+  const returnToHero = (event: MouseEvent) => {
+    if (page !== 'home' || opensTab(event)) return;
+    event.preventDefault();
+    window.history.replaceState(null, '', '/');
+    window.scrollTo(0, 0);
+  };
+
   const openDrawer = (event: MouseEvent) => {
-    const opensTab = event.ctrlKey || event.metaKey || event.shiftKey;
-    if (page === 'bag' || opensTab || window.innerWidth < PHONE_WIDTH) return;
+    if (page === 'bag' || opensTab(event) || window.innerWidth < PHONE_WIDTH) return;
     event.preventDefault();
     $isBagOpen.set(true);
   };
@@ -70,8 +79,8 @@ export default function SiteHeader({ page, shades }: Props) {
         data-on-try-on={isTryOnShown}
         data-above-wall={isWallUnderHeader}
       >
-        <a className={`${styles.logo} text-logo`} href="/">
-          {site.name}
+        <a className={styles.logo} href="/" aria-label={site.name} onClick={returnToHero}>
+          <Wordmark />
         </a>
         <nav className={`${styles.nav} text-label`} aria-label="Main">
           <a className={styles.shades} href="/#shades">

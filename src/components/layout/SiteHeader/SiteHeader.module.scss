@@ -95,7 +95,13 @@
 }
 
 .logo {
+  height: calc(var(--text-logo) * var(--leading-logo));
   color: var(--shade-paper);
+
+  svg {
+    display: block;
+    height: calc(var(--text-logo) * 1.058);
+  }
 }
 
 .shades {

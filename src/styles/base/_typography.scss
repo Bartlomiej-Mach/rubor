@@ -1,4 +1,4 @@
-$headings: 'display-l', 'display-m', 'display-s', 'heading-row', 'heading-card', 'logo';
+$headings: 'display-l', 'display-m', 'display-s', 'heading-row', 'heading-card';
 $bodies: 'body-l', 'body-m', 'body-s';
 
 @each $name in $headings {

@@ -13,6 +13,17 @@ html:has(dialog:modal) {
   scrollbar-gutter: stable;
 }
 
+html[data-curtain] {
+  overflow: hidden;
+  background: var(--curtain);
+  scrollbar-gutter: stable;
+}
+
+html[data-curtain='opening']:has([data-shade-area]) {
+  background: var(--color-page);
+  transition: background-color 400ms;
+}
+
 main {
   overflow: clip;
 }

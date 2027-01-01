@@ -2,10 +2,24 @@
 import styles from './Curtain.module.scss';
 ---
 
-<div class={styles.curtain} popover="manual" data-curtain-sheet></div>
+<div class={styles.curtain} popover="manual" data-lenis-prevent data-curtain-sheet>
+  <p
+    class={`${styles.counter} text-display-l`}
+    role="progressbar"
+    aria-label="Loading"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+    data-curtain-counter
+  >
+    0%
+  </p>
+</div>
 <script is:inline>
   if (sessionStorage.curtain) {
-    document.documentElement.style.setProperty('--curtain', sessionStorage.curtain);
+    const [base, paper] = sessionStorage.curtain.split(' ');
+    document.documentElement.style.setProperty('--curtain', base);
+    document.documentElement.style.setProperty('--curtain-text', paper);
     document.documentElement.dataset.curtain = '';
     sessionStorage.removeItem('curtain');
   }
@@ -13,5 +27,8 @@ import styles from './Curtain.module.scss';
 
 <script>
   import { connectCurtain } from './Curtain.motion';
-  connectCurtain(document.querySelector('[data-curtain-sheet]')!);
+  connectCurtain(
+    document.querySelector('[data-curtain-sheet]')!,
+    document.querySelector('[data-curtain-counter]')!,
+  );
 </script>

@@ -2,7 +2,8 @@
 import Facebook from '~/assets/icons/facebook.svg';
 import Instagram from '~/assets/icons/instagram.svg';
 import Tiktok from '~/assets/icons/tiktok.svg';
-import { author, site, sourceUrl } from '~/config/site';
+import Wordmark from '~/components/ui/Wordmark/Wordmark';
+import { author, sourceUrl } from '~/config/site';
 import styles from './SiteFooter.module.scss';
 
 const socials = [
@@ -13,9 +14,9 @@ const socials = [
 ---
 
 <footer class={styles.footer}>
-  <p class={styles.wordmark} data-wordmark aria-hidden="true">
-    {site.name}
-  </p>
+  <div class={styles.wordmark} data-wordmark>
+    <Wordmark />
+  </div>
   <div class:list={[styles.details, 'text-body-s']}>
     <p class={styles.about}>
       A concept project. The brand, the prices and the lipstick are made up.

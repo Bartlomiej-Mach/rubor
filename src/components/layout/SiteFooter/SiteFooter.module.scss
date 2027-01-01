@@ -27,14 +27,18 @@
 }
 
 .wordmark {
-  margin: -0.108em 0 -0.126em -0.035em;
+  --width: min(#{rem(655)}, 34.2vw);
+
+  width: var(--width);
+  margin-top: calc(var(--width) * -0.08);
   color: var(--shade-paper);
-  font: 400 min(#{rem(280)}, 14.6vw) / 1.1 var(--font-heading);
-  text-transform: uppercase;
-  white-space: nowrap;
 
   @include phone {
-    font-size: calc((100vw - 2 * var(--page-margin)) / 2.34);
+    --width: calc(100vw - 2 * var(--page-margin));
+  }
+
+  svg {
+    display: block;
   }
 }
 
